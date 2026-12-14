@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr-CA" data-pal="encre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site conseil IA PME</title>
+<meta name="claude:search" content="Site web d'une page pour ShamS Automatisation, une offre de conseil en optimisation et automatisation de processus destinée aux PME, de facture éditoriale. Au défilement, des documents gris en désordre se rangent en courants de lumière bleue. Avant-après interactif d'un processus, démarche en cinq étapes, calculateur rédigé comme une phrase, forfaits, expérience et formulaire. Fond bleu encre, grand titre en serif léger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#e9eef7;--soft:#97a4bb;--line:rgba(170,190,230,.16);--bg:#070e22;--acc:#e3ad4f;--panel:rgba(255,255,255,.035)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px;transition:background .6s}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background .6s}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bp{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:color-mix(in srgb,#4f8bff 70%,#fff);opacity:.3;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+#bpsvg{position:absolute;left:0;top:0;width:100%;height:220vh;will-change:transform}
+#bp .ink{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+#bp .lb{fill:currentColor;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+#bp .cl{stroke-dasharray:18 4 2 4;opacity:.8}
+#bp .ex,#bp .tx{opacity:.55}
+#bp .dm{stroke-width:.8}
+#bp .ln2{opacity:.8}
+#bp .gr{stroke:currentColor;stroke-width:.5;opacity:.35}
+#bp .gr2{stroke:currentColor;stroke-width:.8;opacity:.6}
+#bp .ht{stroke:currentColor;stroke-width:.8}
+#bp .fl{fill:currentColor;stroke:none}
+@media(max-width:700px){#bp{opacity:.24}}
+header,main,footer,nav,.note{position:relative;z-index:1}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.02;margin:0;letter-spacing:-.015em;font-optical-sizing:auto}
+h1{font-size:clamp(52px,9.4vw,148px);letter-spacing:-.03em;line-height:.95}
+h2{font-size:clamp(36px,5vw,72px);max-width:16ch}
+h3{font-size:clamp(26px,2.6vw,36px);line-height:1.1}
+em{font-style:italic;color:var(--acc)}
+p{margin:0}
+a{color:inherit}
+.pad{padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.max{max-width:1320px;margin-inline:auto}
+.soft{color:var(--soft)}
+.note{font-size:13.5px;padding:8px 18px;text-align:center;color:var(--soft);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:28px;min-height:66px}
+.logo{font:400 21px Newsreader,serif;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block;align-self:center}
+nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}nav ul a:hover{color:var(--ink)}
+.link{display:inline-flex;align-items:center;gap:12px;min-height:46px;text-decoration:none;font-weight:500;position:relative;color:var(--ink);background:none;border:0;font-size:16px;cursor:pointer;padding:0}
+.link::after{content:"";position:absolute;left:0;right:34px;bottom:8px;height:1px;background:currentColor;transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.link:hover::after{transform:scaleX(0)}
+.link b{width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);font-weight:400;transition:background .3s,color .3s}
+.link:hover b{background:var(--acc);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+@media(max-width:880px){nav ul{display:none}nav .link{margin-left:auto}}
+/* hero */
+.hero{min-height:calc(100svh - 106px);display:grid;grid-template-rows:auto 1fr auto;padding-block:28px clamp(28px,5vh,56px)}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
+.hero h1{align-self:center;padding-block:clamp(36px,8vh,96px)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;animation:rise 1.2s cubic-bezier(.2,.8,.1,1) both}
+.ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}
+.base{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:28px;align-items:end;border-top:1px solid var(--line);padding-top:24px}
+.base .lead{font-size:clamp(17px,1.5vw,19px);color:#c9d3e4;max-width:44ch}
+.ctr .n{font:300 clamp(48px,5.4vw,80px)/.9 Newsreader,serif;font-variant-numeric:tabular-nums;color:var(--acc)}
+.ctr p{font-size:14.5px;color:var(--soft);margin-top:8px;max-width:26ch}
+@media(max-width:860px){.base{grid-template-columns:minmax(0,1fr)}}
+/* sections */
+.sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,72px);padding-block:clamp(72px,11vw,160px);border-top:1px solid var(--line)}
+.lab{position:sticky;top:100px;align-self:start;font:italic 300 22px Newsreader,serif;color:var(--soft)}
+.lab span{display:block;width:28px;height:1px;background:var(--acc);margin-bottom:14px}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}.lab{position:static}}
+.intro{font-size:clamp(18px,1.7vw,21px);color:#c9d3e4;max-width:56ch;margin-top:24px}
+/* verbs */
+.verbs{margin-top:48px}
+.verb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 40px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
+.verb:last-child{border-bottom:1px solid var(--line)}
+.verb .serif{font-size:clamp(48px,7.4vw,112px);line-height:1;position:relative;justify-self:start;font-style:italic;transition:color 1s .3s}
+.verb .serif::after{content:"";position:absolute;left:-3%;right:-3%;top:56%;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.verb.on .serif{color:#5c6a82}.verb.on .serif::after{transform:scaleX(1)}
+.verb p{color:var(--soft);max-width:40ch}
+@media(max-width:760px){.verb{grid-template-columns:minmax(0,1fr)}}
+/* before/after */
+.demo{margin-top:48px;border:1px solid var(--line);background:var(--panel)}
+.dtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button,.sw button{font:500 15px "Inter Tight",sans-serif;background:none;color:var(--soft);border:1px solid transparent;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.sw{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.sw button{min-height:38px}
+.sw button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:0}
+.rows{list-style:none;margin:0;padding:8px 0}
+.r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;transition:opacity .6s,background .6s}
+.r .ic{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);transition:all .5s}
+.r .tg{font-size:13.5px;color:var(--acc);opacity:0;transform:translateX(-8px);transition:all .5s}
+.after .r.auto{opacity:.42}
+.after .r.auto .ic{border-color:var(--acc);color:var(--acc)}
+.after .r.auto .tg{opacity:1;transform:none}
+.after .r:not(.auto){background:rgba(255,255,255,.04)}
+.score{border-left:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.score .n{font:300 clamp(64px,7vw,104px)/.9 Newsreader,serif;font-variant-numeric:tabular-nums}
+.score .n em{font-style:normal}
+.score p{font-size:14.5px;color:var(--soft)}
+.dnote{font-size:13.5px;color:var(--soft);padding:12px 18px;border-top:1px solid var(--line)}
+@media(max-width:760px){.dbody{grid-template-columns:minmax(0,1fr)}.score{border-left:0;border-top:1px solid var(--line)}.r{padding:11px 14px;grid-template-columns:34px minmax(0,1fr)}.r .tg{grid-column:2}}
+/* steps */
+.steps{list-style:none;margin:48px 0 0;padding:0 0 0 34px;position:relative}
+.steps::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.steps .fill{position:absolute;left:6px;top:10px;width:1px;height:0;background:var(--acc)}
+.st{position:relative;padding-block:22px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;border-bottom:1px solid var(--line)}
+.st::before{content:"";position:absolute;left:-32px;top:34px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--soft);transition:all .4s}
+.st.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent)}
+.st h3 span{font-style:italic;color:var(--acc);margin-right:10px}
+.st p{color:var(--soft)}
+.st small{display:block;margin-top:8px;font-size:14px;color:var(--acc)}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+/* calculator sentence */
+.sentence{margin-top:48px;font:300 clamp(28px,3.4vw,48px)/1.35 Newsreader,serif;max-width:26ch}
+.sentence input{font:inherit;font-style:italic;color:var(--acc);background:none;border:0;border-bottom:1px solid var(--acc);width:2.6ch;text-align:center;padding:0;-moz-appearance:textfield}
+.sentence input.w3{width:3.2ch}
+.sentence input::-webkit-outer-spin-button,.sentence input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sentence strong{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.fine{font-size:14px;color:var(--soft);margin-top:20px;max-width:60ch}
+/* offers */
+.offers{margin-top:48px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:20px;align-items:baseline;padding:26px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .when{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+summary .price{font:300 clamp(28px,3.2vw,44px)/1 Newsreader,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+summary .price small{font:400 15px "Inter Tight",sans-serif;color:var(--soft)}
+summary .pm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;align-self:center;transition:transform .4s,background .3s;color:var(--acc)}
+details[open] summary .pm{transform:rotate(45deg);background:var(--panel)}
+summary:hover h3{color:var(--acc)}
+summary h3{transition:color .3s}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;padding:0 0 30px}
+.ob ul{margin:0;padding-left:18px;color:#c9d3e4;display:flex;flex-direction:column;gap:6px}
+.ob p{color:var(--soft)}
+@media(max-width:700px){summary{grid-template-columns:minmax(0,1fr) 40px}summary .price{grid-column:1;grid-row:2}summary .pm{grid-column:2;grid-row:1}.ob{grid-template-columns:minmax(0,1fr)}}
+/* logo clock + hero clock */
+.logo svg{width:20px;height:20px;align-self:center;color:var(--acc)}
+/* featured case */
+.feat{margin-top:48px;border:1px solid var(--line);background:var(--panel);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 48px}
+.feat .k{font-size:14px;color:var(--acc);letter-spacing:.02em;margin-bottom:14px}
+.feat h3{font-size:clamp(30px,3.2vw,46px)}
+.feat p{color:#c9d3e4;margin-top:16px;max-width:52ch}
+.feat ol{list-style:none;margin:0;padding:0;counter-reset:f;align-self:center}
+.feat li{counter-increment:f;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.feat li:last-child{border-bottom:1px solid var(--line)}
+.feat li::before{content:counter(f,decimal-leading-zero);font:italic 300 22px Newsreader,serif;color:var(--acc)}
+.feat li b{display:block;font-weight:500;color:var(--ink)}
+.feat li span{color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+/* experience */
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:48px}
+.fig{overflow-x:clip;overflow-y:visible}
+.fig .serif{font-size:clamp(48px,6vw,104px);line-height:1.12;padding:.04em 0;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig p{color:var(--soft);max-width:38ch;margin-top:18px}
+@media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr)}}
+.kit{margin-top:44px;color:#c9d3e4;max-width:64ch}
+.kit b{font-weight:500;color:var(--ink)}
+/* project tabs */
+.shift{display:flex;flex-direction:column;gap:4px;align-self:start}
+.shift .from{font:300 clamp(28px,3vw,46px)/1.15 Newsreader,serif;color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(151,164,187,.55)}
+.shift .arw{font:300 clamp(22px,2.2vw,32px)/1.1 Newsreader,serif;color:var(--soft)}
+.shift .to{font:300 clamp(34px,4vw,62px)/1.12 Newsreader,serif;color:var(--acc);letter-spacing:-.02em}
+.shift p{margin-top:16px;font-size:15.5px;color:var(--soft);max-width:34ch}
+.cases{margin-top:48px;border:1px solid var(--line);background:var(--panel)}
+.cases .hint{font-size:14px;color:var(--soft);align-self:center}
+.cp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;padding:clamp(22px,3vw,44px)}
+.cp[hidden]{display:none}
+.cp .nums{display:flex;flex-direction:column;gap:30px}
+.cp .fig .serif{font-size:clamp(42px,4.8vw,84px)}
+.cp .fig .serif.wd{font-size:clamp(34px,3.6vw,58px);white-space:normal;line-height:1.12}
+.cp .fig p{margin-top:10px;font-size:15.5px}
+.cp h3{font-size:clamp(28px,2.8vw,40px);margin-bottom:22px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 32px}
+.ba h4{font:500 13px "Inter Tight",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.ba .af h4{color:var(--acc)}
+.ba ul{margin:0;padding-left:18px;color:#c9d3e4;display:flex;flex-direction:column;gap:6px;font-size:15.5px}
+.ba .bf ul{color:var(--soft)}
+.cp .tag{font:italic 300 clamp(21px,1.9vw,27px)/1.35 Newsreader,serif;color:var(--ink);margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:860px){.cp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ba{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:end}
+.ph{aspect-ratio:1;width:100%;max-width:360px;margin:12px;position:relative;border-radius:50%;align-self:center}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.ph::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);pointer-events:none}
+.ab .txt{display:flex;flex-direction:column;gap:18px}
+.ab .txt p{max-width:58ch;color:#c9d3e4}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}.ph{max-width:260px}}
+/* contact */
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:48px}
+form .full{grid-column:1/-1}
+form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+form input,form textarea{font:300 24px Newsreader,serif;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:8px 0;min-height:48px;width:100%;transition:border-color .3s;border-radius:0}
+form input:focus,form textarea:focus{border-bottom-color:var(--acc);outline:none}
+form textarea{min-height:90px;resize:vertical}
+#msg{grid-column:1/-1;color:var(--acc);font-size:15px;min-height:1.5em}
+.coords{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px;font-size:15px}
+.coords span{color:var(--soft);margin-right:8px}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
+footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+/* cursor */
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:61;display:none}
+.cur .sun{position:absolute;left:-10px;top:-10px;width:20px;height:20px;color:var(--acc);transition:transform .45s cubic-bezier(.2,.8,.1,1);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 55%,transparent))}
+.cur .sun svg{display:block;width:100%;height:100%;animation:spin 16s linear infinite}
+.cur .sun circle{transition:r .45s cubic-bezier(.2,.8,.1,1)}
+.cur.big .sun{transform:scale(2)}
+.cur.big .sun circle{r:2.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fc{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;mix-blend-mode:screen}
+@media(pointer:fine){.cur,#fc{display:block}html.sm{scroll-behavior:auto}}
+/* reveals */
+.anim .rv{opacity:0;transform:translateY(32px);transition:opacity 1.1s cubic-bezier(.2,.8,.1,1),transform 1.1s cubic-bezier(.2,.8,.1,1);transition-delay:var(--d,0s)}
+.anim .rv.in{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block}
+.anim .split .w>span{transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.1,1);transition-delay:calc(var(--i)*55ms)}
+.anim .split.in .w>span{transform:none}
+/* typewriter log */
+.tw{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);margin-bottom:16px;min-height:1.5em;letter-spacing:.02em}
+.tw b{color:var(--acc);font-weight:400}
+.tw .ok{color:var(--acc);opacity:0;transition:opacity .3s}.tw .ok.on{opacity:1}
+.tw .car{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur,#fc{display:none!important}}
+</style>
+</head>
+<body>
+<div id="bp"><svg id="bpsvg" viewBox="0 0 1600 3200" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs>
+<pattern id="g1" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="gr"/></pattern>
+<pattern id="g2" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="url(#g1)"/><path d="M200 0H0V200" fill="none" class="gr2"/></pattern>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" class="ht"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="currentColor"/></marker>
+<marker id="da" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L9 5 L0 8 Z" fill="currentColor" stroke="none"/></marker>
+</defs><rect width="1600" height="3200" fill="url(#g2)"/><g class="ink"><rect x="640" y="120" width="900" height="150" fill="none" class="ln2"/><text x="658" y="144" class="lb" font-size="10.5" text-anchor="start">CLIENT</text><rect x="640" y="270" width="900" height="150" fill="none" class="ln2"/><text x="658" y="294" class="lb" font-size="10.5" text-anchor="start">BUREAU</text><rect x="640" y="420" width="900" height="150" fill="none" class="ln2"/><text x="658" y="444" class="lb" font-size="10.5" text-anchor="start">PRODUCTION</text><rect x="640" y="570" width="900" height="150" fill="none" class="ln2"/><text x="658" y="594" class="lb" font-size="10.5" text-anchor="start">COMPTABILITÉ</text><line x1="750" y1="120" x2="750" y2="720" class="ln2"/><rect x="790" y="170" width="130" height="50" rx="4" fill="none"/><text x="855.0" y="199.0" class="lb" font-size="12" text-anchor="middle">Demande reçue</text><path d="M920 195 L970 195 L970 345 L1000 345" fill="none" marker-end="url(#ah)"/><rect x="1000" y="320" width="130" height="50" rx="4" fill="none"/><text x="1065.0" y="349.0" class="lb" font-size="12" text-anchor="middle">Saisie manuelle</text><path d="M1130 345 L1185 345" fill="none" marker-end="url(#ah)"/><path d="M1240 311 L1287.6 345 L1240 379 L1192.4 345 Z" fill="none"/><text x="1240" y="349" class="lb" font-size="11" text-anchor="middle">Complet?</text><path d="M1240 311 L1240 195 L1070 195" fill="none" marker-end="url(#ah)"/><text x="1250" y="290" class="lb" font-size="10" text-anchor="start">non</text><rect x="940" y="170" width="130" height="50" rx="4" fill="none"/><text x="1005.0" y="199.0" class="lb" font-size="12" text-anchor="middle">Relance</text><path d="M1288 345 L1340 345 L1340 495 L1360 495" fill="none" marker-end="url(#ah)"/><text x="1346" y="335" class="lb" font-size="10" text-anchor="start">oui</text><rect x="1360" y="470" width="140" height="50" rx="4" fill="none"/><text x="1430.0" y="499.0" class="lb" font-size="12" text-anchor="middle">Fabrication</text><path d="M1430 520 L1430 620" fill="none" marker-end="url(#ah)"/><rect x="1360" y="620" width="140" height="50" rx="4" fill="none"/><text x="1430.0" y="649.0" class="lb" font-size="12" text-anchor="middle">Facture</text><path d="M1360 645 L1160 645" fill="none" marker-end="url(#ah)"/><rect x="1030" y="620" width="130" height="50" rx="4" fill="none"/><text x="1095.0" y="649.0" class="lb" font-size="12" text-anchor="middle">Compilation</text><circle cx="830" cy="645" r="14" fill="none"/><circle cx="830" cy="645" r="8" class="fl"/><path d="M1030 645 L844 645" fill="none" marker-end="url(#ah)"/><text x="1530" y="742" class="lb" font-size="10.5" text-anchor="end">CARTE DE PROCESSUS · ÉTAT ACTUEL</text><circle cx="420" cy="1330" r="170" fill="none"/><circle cx="420" cy="1330" r="120" fill="none"/><circle cx="420" cy="1330" r="64" fill="none"/><circle cx="420" cy="1330" r="30" fill="none"/><circle cx="420" cy="1330" r="145" fill="none" class="cl"/><circle cx="545.6" cy="1402.5" r="11" fill="none"/><circle cx="420.0" cy="1475.0" r="11" fill="none"/><circle cx="294.4" cy="1402.5" r="11" fill="none"/><circle cx="294.4" cy="1257.5" r="11" fill="none"/><circle cx="420.0" cy="1185.0" r="11" fill="none"/><circle cx="545.6" cy="1257.5" r="11" fill="none"/><line x1="210" y1="1330" x2="630" y2="1330" class="cl"/><line x1="420" y1="1120" x2="420" y2="1540" class="cl"/><path d="M250 1580 L590 1580" class="dm" marker-start="url(#da)" marker-end="url(#da)"/><text x="420.0" y="1574.0" class="lb" font-size="11" text-anchor="middle">Ø 340</text><line x1="250" y1="1350" x2="250" y2="1592" class="ex"/><line x1="590" y1="1350" x2="590" y2="1592" class="ex"/><path d="M635 1210 L635 1450" class="dm" marker-start="url(#da)" marker-end="url(#da)"/><text x="635.0" y="1324.0" class="lb" font-size="11" text-anchor="middle"></text><text x="652" y="1334" class="lb" font-size="11" text-anchor="start">Ø 240</text><line x1="540" y1="1210" x2="648" y2="1210" class="ex"/><line x1="540" y1="1450" x2="648" y2="1450" class="ex"/><path d="M420 1330 L545.6 1257.5" class="dm"/><text x="490" y="1268" class="lb" font-size="10.5" text-anchor="start">6 × Ø 22 sur Ø 290</text><path d="M480 1330 A60 60 0 0 0 472.0 1300.0" fill="none" class="dm"/><text x="490" y="1318" class="lb" font-size="10.5" text-anchor="start">30°</text><rect x="700" y="1160" width="60" height="340" fill="url(#hatch)"/><rect x="760" y="1210" width="90" height="240" fill="none"/><rect x="700" y="1300" width="150" height="60" fill="#0000" class="cl"/><line x1="670" y1="1330" x2="890" y2="1330" class="cl"/><path d="M700 1540 L850 1540" class="dm" marker-start="url(#da)" marker-end="url(#da)"/><text x="775.0" y="1534.0" class="lb" font-size="11" text-anchor="middle">150</text><text x="775" y="1140" class="lb" font-size="10.5" text-anchor="middle">COUPE A-A</text><rect x="880" y="1780" width="100" height="50" rx="4" fill="none"/><text x="930.0" y="1809.0" class="lb" font-size="12" text-anchor="middle">Courriel reçu</text><path d="M980 1805 L1008 1805" fill="none" marker-end="url(#ah)"/><rect x="1010" y="1780" width="100" height="50" rx="4" fill="none"/><text x="1060.0" y="1809.0" class="lb" font-size="12" text-anchor="middle">Lecture IA</text><path d="M1110 1805 L1138 1805" fill="none" marker-end="url(#ah)"/><rect x="1140" y="1780" width="100" height="50" rx="4" fill="none"/><text x="1190.0" y="1809.0" class="lb" font-size="12" text-anchor="middle">Fiche créée</text><path d="M1240 1805 L1268 1805" fill="none" marker-end="url(#ah)"/><path d="M1320 1779 L1356.4 1805 L1320 1831 L1283.6 1805 Z" fill="none"/><text x="1320" y="1809" class="lb" font-size="11" text-anchor="middle">OK?</text><path d="M1356 1805 L1398 1805" fill="none" marker-end="url(#ah)"/><rect x="1400" y="1780" width="100" height="50" rx="4" fill="none"/><text x="1450.0" y="1809.0" class="lb" font-size="12" text-anchor="middle">Envoi</text><rect x="860" y="1740" width="670" height="130" fill="none" class="ln2" stroke-dasharray="4 6"/><text x="870" y="1762" class="lb" font-size="10.5" text-anchor="start">ÉTAT FUTUR · AUTOMATISÉ</text><text x="1510" y="1862" class="lb" font-size="10.5" text-anchor="end">moins d’étapes manuelles</text><path d="M420.0 2350.0 L418.2 2370.8 L402.4 2368.1 L397.7 2385.6 L412.8 2391.0 L403.9 2410.0 L390.1 2402.0 L379.7 2416.8 L391.9 2427.1 L377.1 2441.9 L366.8 2429.7 L352.0 2440.1 L360.0 2453.9 L341.0 2462.8 L335.6 2447.7 L318.1 2452.4 L320.8 2468.2 L300.0 2470.0 L300.0 2454.0 L281.9 2452.4 L279.2 2468.2 L259.0 2462.8 L264.4 2447.7 L248.0 2440.1 L240.0 2453.9 L222.9 2441.9 L233.2 2429.7 L220.3 2416.8 L208.1 2427.1 L196.1 2410.0 L209.9 2402.0 L202.3 2385.6 L187.2 2391.0 L181.8 2370.8 L197.6 2368.1 L196.0 2350.0 L180.0 2350.0 L181.8 2329.2 L197.6 2331.9 L202.3 2314.4 L187.2 2309.0 L196.1 2290.0 L209.9 2298.0 L220.3 2283.2 L208.1 2272.9 L222.9 2258.1 L233.2 2270.3 L248.0 2259.9 L240.0 2246.1 L259.0 2237.2 L264.4 2252.3 L281.9 2247.6 L279.2 2231.8 L300.0 2230.0 L300.0 2246.0 L318.1 2247.6 L320.8 2231.8 L341.0 2237.2 L335.6 2252.3 L352.0 2259.9 L360.0 2246.1 L377.1 2258.1 L366.8 2270.3 L379.7 2283.2 L391.9 2272.9 L403.9 2290.0 L390.1 2298.0 L397.7 2314.4 L412.8 2309.0 L418.2 2329.2 L402.4 2331.9 L404.0 2350.0 Z" fill="none"/><circle cx="300" cy="2350" r="34" fill="none"/><rect x="292" y="2306" width="16" height="14" fill="none"/><line x1="140" y1="2350" x2="460" y2="2350" class="cl"/><line x1="300" y1="2190" x2="300" y2="2510" class="cl"/><text x="440" y="2220" class="lb" font-size="10.5" text-anchor="start">Z = 18 · m = 3</text><path d="M390 2260 L435 2225" class="dm"/><rect x="860" y="2500" width="130" height="34" fill="none" class="ln2"/><text x="925" y="2522" class="lb" font-size="10" text-anchor="middle">FOURNISSEUR</text><rect x="860" y="2534" width="130" height="30" fill="none" class="ln2"/><line x1="874" y1="2552" x2="914" y2="2552" class="tx"/><rect x="860" y="2564" width="130" height="30" fill="none" class="ln2"/><line x1="874" y1="2582" x2="927" y2="2582" class="tx"/><rect x="860" y="2594" width="130" height="30" fill="none" class="ln2"/><line x1="874" y1="2612" x2="940" y2="2612" class="tx"/><rect x="860" y="2624" width="130" height="30" fill="none" class="ln2"/><line x1="874" y1="2642" x2="953" y2="2642" class="tx"/><rect x="990" y="2500" width="130" height="34" fill="none" class="ln2"/><text x="1055" y="2522" class="lb" font-size="10" text-anchor="middle">INTRANT</text><rect x="990" y="2534" width="130" height="30" fill="none" class="ln2"/><line x1="1004" y1="2552" x2="1051" y2="2552" class="tx"/><rect x="990" y="2564" width="130" height="30" fill="none" class="ln2"/><line x1="1004" y1="2582" x2="1064" y2="2582" class="tx"/><rect x="990" y="2594" width="130" height="30" fill="none" class="ln2"/><line x1="1004" y1="2612" x2="1077" y2="2612" class="tx"/><rect x="990" y="2624" width="130" height="30" fill="none" class="ln2"/><line x1="1004" y1="2642" x2="1090" y2="2642" class="tx"/><rect x="1120" y="2500" width="130" height="34" fill="none" class="ln2"/><text x="1185" y="2522" class="lb" font-size="10" text-anchor="middle">PROCESSUS</text><rect x="1120" y="2534" width="130" height="30" fill="none" class="ln2"/><line x1="1134" y1="2552" x2="1188" y2="2552" class="tx"/><rect x="1120" y="2564" width="130" height="30" fill="none" class="ln2"/><line x1="1134" y1="2582" x2="1201" y2="2582" class="tx"/><rect x="1120" y="2594" width="130" height="30" fill="none" class="ln2"/><line x1="1134" y1="2612" x2="1214" y2="2612" class="tx"/><rect x="1120" y="2624" width="130" height="30" fill="none" class="ln2"/><line x1="1134" y1="2642" x2="1227" y2="2642" class="tx"/><rect x="1250" y="2500" width="130" height="34" fill="none" class="ln2"/><text x="1315" y="2522" class="lb" font-size="10" text-anchor="middle">EXTRANT</text><rect x="1250" y="2534" width="130" height="30" fill="none" class="ln2"/><line x1="1264" y1="2552" x2="1325" y2="2552" class="tx"/><rect x="1250" y="2564" width="130" height="30" fill="none" class="ln2"/><line x1="1264" y1="2582" x2="1338" y2="2582" class="tx"/><rect x="1250" y="2594" width="130" height="30" fill="none" class="ln2"/><line x1="1264" y1="2612" x2="1351" y2="2612" class="tx"/><rect x="1250" y="2624" width="130" height="30" fill="none" class="ln2"/><line x1="1264" y1="2642" x2="1304" y2="2642" class="tx"/><rect x="1380" y="2500" width="130" height="34" fill="none" class="ln2"/><text x="1445" y="2522" class="lb" font-size="10" text-anchor="middle">CLIENT</text><rect x="1380" y="2534" width="130" height="30" fill="none" class="ln2"/><line x1="1394" y1="2552" x2="1462" y2="2552" class="tx"/><rect x="1380" y="2564" width="130" height="30" fill="none" class="ln2"/><line x1="1394" y1="2582" x2="1475" y2="2582" class="tx"/><rect x="1380" y="2594" width="130" height="30" fill="none" class="ln2"/><line x1="1394" y1="2612" x2="1488" y2="2612" class="tx"/><rect x="1380" y="2624" width="130" height="30" fill="none" class="ln2"/><line x1="1394" y1="2642" x2="1441" y2="2642" class="tx"/><rect x="1180" y="2980" width="380" height="150" fill="none"/><line x1="1180" y1="3030" x2="1560" y2="3030"/><line x1="1180" y1="3080" x2="1560" y2="3080"/><line x1="1370" y1="3030" x2="1370" y2="3130"/><text x="1194" y="3012" class="lb" font-size="12" text-anchor="start">ANALYSE DE PROCESSUS · PME</text><text x="1194" y="3060" class="lb" font-size="10.5" text-anchor="start">DESSIN : PROC-07</text><text x="1384" y="3060" class="lb" font-size="10.5" text-anchor="start">RÉV. B</text><text x="1194" y="3110" class="lb" font-size="10.5" text-anchor="start">ÉCHELLE 1:1</text><text x="1384" y="3110" class="lb" font-size="10.5" text-anchor="start">FEUILLE 1 / 1</text><line x1="66" y1="80" x2="94" y2="80"/><line x1="80" y1="66" x2="80" y2="94"/><circle cx="80" cy="80" r="7" fill="none"/><line x1="1506" y1="80" x2="1534" y2="80"/><line x1="1520" y1="66" x2="1520" y2="94"/><circle cx="1520" cy="80" r="7" fill="none"/><line x1="66" y1="3120" x2="94" y2="3120"/><line x1="80" y1="3106" x2="80" y2="3134"/><circle cx="80" cy="3120" r="7" fill="none"/><line x1="1506" y1="3120" x2="1534" y2="3120"/><line x1="1520" y1="3106" x2="1520" y2="3134"/><circle cx="1520" cy="3120" r="7" fill="none"/><circle cx="120" cy="700" r="16" fill="none"/><text x="120" y="704" class="lb" font-size="11" text-anchor="middle">A</text><circle cx="1480" cy="1000" r="16" fill="none"/><text x="1480" y="1004" class="lb" font-size="11" text-anchor="middle">B</text><circle cx="120" cy="2000" r="16" fill="none"/><text x="120" y="2004" class="lb" font-size="11" text-anchor="middle">C</text><circle cx="1480" cy="2300" r="16" fill="none"/><text x="1480" y="2304" class="lb" font-size="11" text-anchor="middle">D</text></g></svg></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="note">Version de travail : le nom ShamS Automatisation est choisi mais le domaine n'est pas encore réservé, les coordonnées sont à venir et le formulaire est inactif.</div>
+
+<nav class="pad"><div class="in max">
+  <a class="logo" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="firm">ShamS Automatisation</span></a>
+  <ul>
+    <li><a href="#avant-apres">Avant, après</a></li>
+    <li><a href="#demarche">Démarche</a></li>
+    <li><a href="#forfaits">Forfaits</a></li>
+    <li><a href="#experience">Expérience</a></li>
+  </ul>
+  <a class="link mag" href="#contact">Parlons-en <b>→</b></a>
+</div></nav>
+
+<header class="hero pad" id="top"><div class="max" style="display:contents">
+  <div class="meta max" style="width:100%"><span>Optimisation et automatisation pour PME</span><span>Gaspésie et Bas-Saint-Laurent · <span id="clock"></span></span></div>
+  <h1 class="max" style="width:100%"><span class="ln"><span>La lumière</span></span><span class="ln"><span>sur vos <em>processus</em>.</span></span></h1>
+  <div class="base max" style="width:100%">
+    <div><p class="tw" aria-hidden="true"><b>›</b> <span id="twt"></span><span class="car"></span> <span class="ok" id="twok">✓</span></p><p class="lead">J'éclaire ce qui se passe vraiment dans vos processus, je repère les tâches répétitives et administratives, puis je les automatise dans les outils que vous avez déjà. Si ces outils offrent de l'IA, je la mets au travail là où elle aide vraiment. Ensuite, ça roule tout seul, et vous avez l'esprit tranquille.</p></div>
+    <div><a class="link mag" href="#contact">Demander un diagnostic <b>→</b></a></div>
+    <div class="ctr"><div class="n" id="hrs">0,0 h</div><p id="hu">récupérées pendant votre visite. Faites défiler pour mettre de l'ordre.</p></div>
+  </div>
+</div></header>
+
+<main class="pad">
+<section class="sec max" id="avant-apres">
+  <p class="lab"><span></span>Avant, après</p>
+  <div>
+    <h2>Vous ne manquez pas d'outils. Vous manquez de <em>bras</em>.</h2>
+    <div class="verbs">
+      <div class="verb"><div class="serif">Ressaisir</div><p>Les mêmes informations tapées dans le courriel, le tableur, le logiciel comptable et le bon de livraison.</p></div>
+      <div class="verb"><div class="serif">Relancer</div><p>Les clients pour une signature, les fournisseurs pour un prix, les employés pour une feuille de temps.</p></div>
+      <div class="verb"><div class="serif">Compiler</div><p>Le rapport de la semaine, le suivi des commandes, les documents d'exportation, à la main.</p></div>
+      <div class="verb"><div class="serif">Chercher</div><p>La bonne version du devis, la photo du chantier, la pièce jointe enfouie dans une boîte de courriel.</p></div>
+    </div>
+    <p class="intro">En région, chaque employé compte. Ces quatre verbes, je les retire de leur semaine. Choisissez un exemple et basculez entre avant et après : ce qui reste humain, c'est là où votre équipe apporte vraiment quelque chose.</p>
+    <div class="demo" id="demo">
+      <div class="dtop">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="sw"><button type="button" id="bBef" aria-pressed="false">Avant</button><button type="button" id="bAft" aria-pressed="true">Après</button></div>
+      </div>
+      <div class="dbody">
+        <ol class="rows" id="rows"></ol>
+        <div class="score"><div class="n" id="sc"></div><p id="scp"></p></div>
+      </div>
+      <p class="dnote">Exemple illustratif. Le diagnostic établit vos vraies étapes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec max" id="demarche">
+  <p class="lab"><span></span>La démarche</p>
+  <div>
+    <h2>Comprendre avant d'automatiser.</h2>
+    <p class="intro">Automatiser un mauvais processus, c'est faire plus vite une chose inutile. Je regarde donc d'abord comment le travail se fait vraiment, et je pense à votre équipe à chaque étape.</p>
+    <ol class="steps" id="steps"><i class="fill" id="fill"></i>
+      <li class="st"><h3><span>1</span>Analyser la situation</h3><p>J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.<small>En visio par défaut, sur place au besoin</small></p></li>
+      <li class="st"><h3><span>2</span>Identifier les gains</h3><p>Je chiffre les heures perdues et je simplifie avant d'automatiser.<small>Optimisation de processus</small></p></li>
+      <li class="st"><h3><span>3</span>Automatiser</h3><p>Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.<small>Dans vos outils actuels</small></p></li>
+      <li class="st"><h3><span>4</span>Intégrer l'IA</h3><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.<small>Quand vos outils le permettent</small></p></li>
+      <li class="st"><h3><span>5</span>Accompagner le changement</h3><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.<small>Gestion du changement · Aucune dépendance envers moi</small></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec max" id="calcul">
+  <p class="lab"><span></span>Le calcul</p>
+  <div>
+    <h2>Combien d'heures dorment dans votre bureau?</h2>
+    <p class="sentence">Si <input type="number" id="p" value="4" min="1" max="99" inputmode="numeric" aria-label="Nombre de personnes"> personnes passent <input type="number" id="h" value="5" min="1" max="40" inputmode="numeric" aria-label="Heures par semaine"> h par semaine sur des tâches répétitives, et qu'on en automatise <input type="number" class="w3" id="a" value="40" min="5" max="90" inputmode="numeric" aria-label="Pourcentage automatisé"> %, votre équipe récupère <strong id="r1">0 h</strong> par année. À <input type="number" id="t" value="35" min="15" max="150" inputmode="numeric" aria-label="Coût horaire"> $ de l'heure, c'est environ <strong id="r2">0 $</strong> de temps.</p>
+    <p class="fine">Touchez un chiffre souligné pour le changer. Estimation pour vous situer, sur 48 semaines; le diagnostic remplace ces hypothèses par vos vrais chiffres.</p>
+  </div>
+</section>
+
+<section class="sec max" id="forfaits">
+  <p class="lab"><span></span>Les forfaits</p>
+  <div>
+    <h2>Trois marches, à prix fixe.</h2>
+    <p class="intro">Vous connaissez le prix avant que je commence, et vous montez une marche à la fois.</p>
+    <div class="offers">
+      <details open><summary><div><span class="when">Pour commencer</span><h3>Diagnostic « Heures perdues »</h3></div><span class="price">950 $</span><span class="pm">+</span></summary>
+        <div class="ob"><ul><li>Une rencontre de départ avec le propriétaire ou le directeur, pour la vue d'ensemble</li><li>2 ou 3 rencontres ciblées avec les personnes concernées, une à une ou en atelier selon le cas, pour comprendre la situation actuelle</li><li>Une rencontre de validation avec le directeur</li><li>Des rencontres d'environ 1 h à 1 h 30, en visio par défaut</li><li>La carte de 3 à 5 processus administratifs</li><li>Les heures perdues estimées par semaine</li><li>Les 3 automatisations à faire en premier, avec coût et gain</li></ul><p>Si une rencontre sur place est nécessaire, les déplacements sont facturés en plus. Les 950 $ sont crédités en entier sur le forfait Automatisation clé en main, si vous le signez dans les 60 jours.</p></div></details>
+      <details><summary><div><span class="when">Ensuite</span><h3>Automatisation clé en main</h3></div><span class="price">2 500 à 6 000 $</span><span class="pm">+</span></summary>
+        <div class="ob"><ul><li>Un processus automatisé de bout en bout dans vos outils</li><li>Testé avec l'équipe et documenté</li><li>Formation incluse</li><li>30 jours de soutien</li></ul><p>Prix fixe annoncé avant de commencer, selon la complexité.</p></div></details>
+      <details><summary><div><span class="when">Pour durer</span><h3>Suivi mensuel</h3></div><span class="price">250 à 600 $ <small>par mois</small></span><span class="pm">+</span></summary>
+        <div class="ob"><ul><li><b>Support et suivi, 250 $ par mois :</b> je surveille vos automatisations, je corrige les bris et je réponds à vos questions</li><li><b>Amélioration et support, 600 $ par mois :</b> tout le support, plus des heures pour améliorer vos processus, former les nouveaux employés et ajouter de petites automatisations</li></ul><p>Deux paliers, au choix. Sans engagement long : vous arrêtez quand vous voulez.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec max" id="experience">
+  <p class="lab"><span></span>L'expérience</p>
+  <div>
+    <h2>Des situations que je sais <em>régler</em>.</h2>
+    <p class="intro">Analyste d'affaires et gestionnaire de projet dans une grande entreprise manufacturière québécoise, et ancien conseiller en gestion du changement. J'ai réglé chacune de ces situations en entreprise. Choisissez celle qui ressemble à la vôtre.</p>
+    <div class="cases">
+      <div class="dtop">
+        <div class="tabs" role="tablist" id="ctabs">
+          <button type="button" role="tab" aria-selected="true" data-p="c1">Demandes éparpillées</button>
+          <button type="button" role="tab" aria-selected="false" data-p="c2">Rapports faits à la main</button>
+          <button type="button" role="tab" aria-selected="false" data-p="c3">Vieux système à remplacer</button>
+          <button type="button" role="tab" aria-selected="false" data-p="c4">Changement à faire adopter</button>
+        </div>
+        <span class="hint">Situations types</span>
+      </div>
+      <div class="cp" id="c1" role="tabpanel">
+        <div class="shift"><span class="from">Partout</span><span class="arw">↓</span><span class="to">Une seule porte</span><p>Chaque demande entre au même endroit et chaque dossier se tient tout seul.</p></div>
+        <div>
+          <h3>Fini de <em>chercher</em> où est la demande.</h3>
+          <div class="ba">
+            <div class="bf"><h4>Avant</h4><ul><li>Les demandes arrivent par courriel, par messagerie et par téléphone</li><li>Le suivi vit dans des fichiers Excel et des dossiers partagés</li><li>Personne n'a la vue complète</li></ul></div>
+            <div class="af"><h4>Après</h4><ul><li>Un seul formulaire pour toutes les demandes</li><li>Les documents se nomment et se classent seuls</li><li>Tout le dossier au même endroit</li></ul></div>
+          </div>
+          <p class="tag">Avec les outils que vous avez déjà, sans acheter de logiciel spécialisé.</p>
+        </div>
+      </div>
+      <div class="cp" id="c2" role="tabpanel" hidden>
+        <div class="shift"><span class="from">À la fin du mois</span><span class="arw">↓</span><span class="to">En temps réel</span><p>Les chiffres sont prêts quand vous en avez besoin, pas quand quelqu'un a eu le temps.</p></div>
+        <div>
+          <h3>Le même rapport, sans la <em>course</em> de fin de période.</h3>
+          <div class="ba">
+            <div class="bf"><h4>Avant</h4><ul><li>Une personne extrait et retravaille les données à la main</li><li>Le rapport arrive en retard et la direction attend</li></ul></div>
+            <div class="af"><h4>Après</h4><ul><li>Les données sont saisies une seule fois, au bon endroit</li><li>Le rapport se met à jour tout seul</li><li>La direction le consulte quand elle veut</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="cp" id="c3" role="tabpanel" hidden>
+        <div class="shift"><span class="from">Complexe</span><span class="arw">↓</span><span class="to">Simple et à jour</span><p>Une base que tout le monde comprend, dans des outils d'aujourd'hui.</p></div>
+        <div>
+          <h3>Remplacer le vieux système <em>sans rien perdre</em>.</h3>
+          <div class="ba">
+            <div class="bf"><h4>Avant</h4><ul><li>Une vieille base que peu de gens savent encore faire marcher</li><li>Des liens compliqués entre les fiches</li></ul></div>
+            <div class="af"><h4>Après</h4><ul><li>Une structure simplifiée avant de migrer</li><li>Les données dans des outils modernes</li><li>L'historique gardé pour les audits</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="cp" id="c4" role="tabpanel" hidden>
+        <div class="shift"><span class="from">Imposé</span><span class="arw">↓</span><span class="to">Adopté</span><p>Un outil que personne n'utilise ne sauve aucune heure.</p></div>
+        <div>
+          <h3>Un changement qui touche tout le monde, <em>sans casse</em>.</h3>
+          <div class="ba">
+            <div class="bf"><h4>Avant</h4><ul><li>Un nouveau logiciel ou une mise à jour majeure qui inquiète l'équipe</li><li>La peur de ralentir les opérations</li></ul></div>
+            <div class="af"><h4>Après</h4><ul><li>Un plan clair, étape par étape</li><li>Une équipe préparée et formée</li><li>Les opérations continuent pendant la transition</li></ul></div>
+          </div>
+          <p class="tag">C'est mon métier depuis des années : analyser le besoin, gérer le projet, accompagner le changement.</p>
+        </div>
+      </div>
+    </div>
+    <p class="kit"><b>Mes outils :</b> analyse de processus, gestion de projet et du changement, SharePoint, Power Automate, Teams, Outlook et assistants IA. Chez vous, je pars de votre environnement, Microsoft, Google ou autre. <b>Ce que je ne fais pas, et c'est voulu :</b> pas d'applications sur mesure, pas de refonte de votre logiciel de gestion, pas de licence à ajouter. Si vous en avez besoin, je vous réfère à la bonne personne.</p>
+  </div>
+</section>
+
+<section class="sec max" id="apropos">
+  <p class="lab"><span></span>À propos</p>
+  <div class="ab">
+    <figure class="ph"><img src="img/martin.png" alt="Portrait de Martin, fondateur de ShamS Automatisation" width="800" height="800" loading="lazy"></figure>
+    <div class="txt">
+      <h2>Je m'appelle Martin.</h2>
+      <p>J'aime ce qui est complexe, et c'est souvent là que je vois le plus clair. Mon travail consiste à comprendre comment une organisation fonctionne vraiment, à trouver ce qui ralentit les gens et à le régler. Ma capacité d'analyse s'est construite au fil de mes années en entreprise, dans des organisations où tout est relié, et elle me permet de faire des liens qu'on ne voit pas toujours au premier coup d'oeil. Aujourd'hui, je me sers aussi de l'IA comme d'un collègue de plus.</p>
+      <p>Shams veut dire « soleil » en arabe. C'est aussi le nom de Shams de Tabriz, le derviche du 13e siècle qui a guidé le poète Rumi. Les deux S du nom se répondent en miroir, comme les deux moitiés d'un soleil. C'est ce que je fais avec vos processus : les mettre en pleine lumière, pour qu'ils roulent ensuite tout seuls.</p>
+      <p>Avec <span class="firm">ShamS Automatisation</span>, j'apporte cette façon de faire aux PME de la région : une analyse franche, des automatisations qui restent dans vos outils, et une équipe formée pour continuer sans moi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec max" id="contact">
+  <p class="lab"><span></span>Contact</p>
+  <div>
+    <h2>Quelle tâche vous prend le plus de <em>temps</em>?</h2>
+    <p class="intro">Décrivez-la en deux lignes. Je vous réponds avec une première idée et, si ça vaut la peine, on prévoit un appel de 20 minutes.</p>
+    <form id="f" novalidate>
+      <label>Votre nom<input type="text" id="fn" autocomplete="name"></label>
+      <label>Entreprise<input type="text" id="fe" autocomplete="organization"></label>
+      <label>Courriel<input type="email" id="fm" autocomplete="email"></label>
+      <label>Téléphone<input type="tel" id="ft" autocomplete="tel"></label>
+      <label class="full">La tâche qui vous prend le plus de temps<textarea id="fx"></textarea></label>
+      <div class="full"><button class="link mag" type="submit">Envoyer <b>→</b></button></div>
+      <p id="msg"></p>
+    </form>
+    <div class="coords"><p><span>Courriel</span>à venir</p><p><span>Téléphone</span>à venir</p><p><span>Territoire</span>Gaspésie, Les Basques et environs</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · Là où ça s'éclaire.</span><span>Case postale à venir · © 2026</span></div></footer>
+
+<canvas id="fc" aria-hidden="true"></canvas><div class="cur" id="cur"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span></div>
+
+<script>
+{
+const FIRM='ShamS Automatisation';
+const g=id=>document.getElementById(id),root=document.documentElement;
+for(const e of document.querySelectorAll('.firm'))e.textContent=FIRM;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+
+/* clock */
+const tf=new Intl.DateTimeFormat('fr-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'});
+const clk=()=>{g('clock').textContent=tf.format(new Date())};clk();setInterval(clk,30000);
+
+/* accent read from CSS */
+let acc=[227,173,79];const bgc=[79,139,255];
+
+/* blueprint layer: slow parallax tied to scroll */
+const bps=g('bpsvg');
+function bpMove(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bps.style.transform=`translate3d(0,${-(scrollY/max)*innerHeight*1.2}px,0)`}
+addEventListener('scroll',bpMove,{passive:true});addEventListener('resize',bpMove);bpMove();
+
+/* canvas: grey documents in disorder become blue streams as you scroll */
+const cv=g('cv'),cx=cv.getContext('2d');
+const L=7;let D=1,W=0,H=0,P=[],t=0,last=0,hrs=0,mx=-999,my=-999;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function seed(n){P=Array.from({length:n},(_,k)=>({x:rnd(0,W),y:rnd(0,H),vx:rnd(-.18,.18),vy:rnd(-.14,.14),r:rnd(0,6.28),vr:rnd(-.004,.004),s:rnd(.7,1.3),l:k%L,u:Math.random(),sp:rnd(.00008,.00018),ox:0,oy:0}))}
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const n=W<700?90:200;if(P.length!==n)seed(n)}
+const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
+const laneY=(l,u)=>H*(.14+.72*l/(L-1))+Math.sin(u*7.4+l*1.3+t*.0006)*H*.045;
+function frame(now){
+  const dt=Math.min(50,now-last||16);last=now;t+=dt;
+  const m=Math.min(1,Math.max(0,scrollY/(H*1.4))),e=ease(m);
+  cv.style.opacity=1-.4*Math.min(1,Math.max(0,(scrollY-H*1.6)/H));
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of P){
+    p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.r+=p.vr*dt/16;
+    if(p.x<-30)p.x=W+30;if(p.x>W+30)p.x=-30;if(p.y<-30)p.y=H+30;if(p.y>H+30)p.y=-30;
+    p.u+=p.sp*dt*(.5+.5*e);if(p.u>1)p.u-=1;
+    const qx=p.u*(W+120)-60,qy=laneY(p.l,p.u),dy=laneY(p.l,p.u+.01)-qy;
+    let X=p.x+(qx-p.x)*e,Y=p.y+(qy-p.y)*e;
+    const ddx=X-mx,ddy=Y-my,dd=ddx*ddx+ddy*ddy;
+    if(dd<14000){const f=(1-dd/14000)*2.4,q=Math.sqrt(dd)+1;p.ox+=ddx/q*f;p.oy+=ddy/q*f}
+    p.ox*=.92;p.oy*=.92;X+=p.ox;Y+=p.oy;
+    let rr=((p.r%6.283)+6.283)%6.283;if(rr>3.1416)rr-=6.283;
+    const R=rr+(Math.atan2(dy,(W+120)*.01)-rr)*e;
+    const w=(12+10*e)*p.s,h=(16-14*e)*p.s;
+    const c0=[150,162,182],c=c0.map((v,i)=>v+(bgc[i]-v)*e);
+    const co=Math.cos(R)*D,si=Math.sin(R)*D;cx.setTransform(co,si,-si,co,X*D,Y*D);
+    cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${.2+.32*e})`;
+    cx.fillRect(-w/2,-h/2,w,h);
+    if(e<.5){cx.fillStyle=`rgba(5,11,24,${.35*(1-e/.5)})`;for(let j=0;j<3;j++)cx.fillRect(-w/2+2*p.s,-h/2+(4+j*3.4)*p.s,w-(4+j)*p.s,1)}
+  }
+  hrs+=dt/1000*.3*e;
+  g('hrs').textContent=hrs.toFixed(1).replace('.',',')+' h';
+  g('hu').textContent=m>=1?'récupérées pendant votre visite. Le désordre est devenu un flux.':'récupérées pendant votre visite. Faites défiler pour mettre de l’ordre.';
+  if(!still)requestAnimationFrame(frame);
+}
+size();addEventListener('resize',size);
+if(still){addEventListener('scroll',()=>frame(performance.now()),{passive:true});frame(16)}
+else{requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{last=performance.now()})}
+
+/* fluid cursor + magnetic links (desktop only) */
+const cur=g('cur');
+addEventListener('pointermove',ev=>{mx=ev.clientX;my=ev.clientY;if(fine)cur.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
+document.addEventListener('pointerleave',()=>{mx=my=-999});
+if(fine&&!still){
+  const fc=g('fc'),fx=fc.getContext('2d'),N=26,T=Array.from({length:N},()=>({x:-999,y:-999}));let FD=1,idle=0;
+  const fsize=()=>{FD=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*FD;fc.height=innerHeight*FD};fsize();addEventListener('resize',fsize);
+  const trail=()=>{
+    if(mx>-900){if(T[0].x<-900)T.forEach(p=>{p.x=mx;p.y=my});
+      T[0].x+=(mx-T[0].x)*.55;T[0].y+=(my-T[0].y)*.55;
+      for(let i=1;i<N;i++){T[i].x+=(T[i-1].x-T[i].x)*.42;T[i].y+=(T[i-1].y-T[i].y)*.42}}
+    const len=Math.hypot(T[0].x-T[N-1].x,T[0].y-T[N-1].y);
+    fx.setTransform(FD,0,0,FD,0,0);fx.clearRect(0,0,innerWidth,innerHeight);
+    if(len>1.5&&mx>-900){fx.lineCap='round';fx.lineJoin='round';fx.shadowBlur=14;fx.shadowColor=`rgb(${acc})`;
+      for(let i=1;i<N;i++){const k=1-i/N;fx.strokeStyle=`rgba(${acc},${.5*k})`;fx.lineWidth=1+9*k*k;
+        fx.beginPath();fx.moveTo(T[i-1].x,T[i-1].y);fx.lineTo(T[i].x,T[i].y);fx.stroke()}}
+    requestAnimationFrame(trail)};trail();
+  document.addEventListener('pointerover',ev=>{cur.classList.toggle('big',!!ev.target.closest('a,button,summary,input,textarea,label'))});
+  for(const el of document.querySelectorAll('.mag')){
+    el.addEventListener('pointermove',ev=>{const b=el.getBoundingClientRect();el.style.transform=`translate(${(ev.clientX-b.left-b.width/2)*.18}px,${(ev.clientY-b.top-b.height/2)*.3}px)`});
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  }}
+
+/* smooth wheel scrolling (desktop wheel only) */
+if(fine&&!still){
+  root.classList.add('sm');
+  let ty=scrollY,cy=scrollY,run=false;
+  const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+  const step=()=>{cy+=(ty-cy)*.085;if(Math.abs(ty-cy)<.4){cy=ty;run=false}window.scrollTo(0,cy);if(run)requestAnimationFrame(step)};
+  const go=y=>{ty=Math.max(0,Math.min(maxY(),y));if(!run){run=true;cy=scrollY;requestAnimationFrame(step)}};
+  addEventListener('wheel',ev=>{if(ev.ctrlKey||ev.target.closest('textarea'))return;ev.preventDefault();
+    const d=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?innerHeight:1);go((run?ty:scrollY)+d)},{passive:false});
+  addEventListener('scroll',()=>{if(!run){ty=cy=scrollY}},{passive:true});
+  document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=id?document.getElementById(id):null;
+    if(!el&&id!=='top')return;ev.preventDefault();go(el&&id!=='top'?el.getBoundingClientRect().top+scrollY-80:0)});
+}
+
+/* reveals: headings word by word, blocks fading up */
+if('IntersectionObserver' in window&&!still){
+  root.classList.add('anim');
+  const split=el=>{let i=0;const walk=n=>{for(const c of [...n.childNodes]){
+      if(c.nodeType===3){const f=document.createDocumentFragment();for(const part of c.textContent.split(/(\s+)/)){if(!part)continue;
+        if(/^\s+$/.test(part)){f.appendChild(document.createTextNode(' '));continue}
+        const w=document.createElement('span');w.className='w';const inner=document.createElement('span');inner.style.setProperty('--i',i++);inner.textContent=part;w.appendChild(inner);f.appendChild(w)}
+        c.replaceWith(f)}
+      else if(c.nodeType===1)walk(c)}};walk(el);el.classList.add('split')};
+  document.querySelectorAll('main h2').forEach(split);
+  const groups=[['.intro'],['.verb'],['.demo'],['.st'],['.sentence','.fine'],['details'],['.cases','.kit'],['.ph','.ab .txt p'],['form label','form .full','.coords']];
+  for(const sel of groups){document.querySelectorAll(sel.join(',')).forEach((el,k,all)=>{el.classList.add('rv');
+    const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(Math.min(5,sib.indexOf(el))*.08)+'s')})}
+  const ro=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.split').forEach(el=>ro.observe(el));
+}
+
+/* experience figures count up */
+const nfi=new Intl.NumberFormat('fr-CA');
+for(const f of document.querySelectorAll('.fig .serif')){
+  const raw=f.textContent,n=parseInt(raw.replace(/[^\d]/g,''),10),neg=raw.includes('−'),pct=raw.includes('%');
+  if(!n||still||!('IntersectionObserver' in window))continue;
+  const pre=(raw.match(/^[^\d−]*/)||[''])[0],fmt=v=>pre+(neg?'−':'')+nfi.format(v)+(pct?' %':'')+(/\+\s*$/.test(raw)?'+':'');f.textContent=fmt(0);
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();
+    const tick=now=>{const k=Math.min(1,(now-t0)/1600),v=Math.round(n*(1-Math.pow(1-k,3)));f.textContent=fmt(v);if(k<1)requestAnimationFrame(tick);else f.textContent=raw};requestAnimationFrame(tick)},{threshold:.6});
+  io.observe(f)}
+
+/* typewriter: what gets done on its own */
+{const LOG=['Courriel du client lu et classé','Soumission préremplie dans le tableur','Relance envoyée au fournisseur','Rapport de la semaine compilé','Photos du chantier jointes au dossier','Feuilles de temps transmises à la paie'];
+ const tw=g('twt'),ok=g('twok');let li=0;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ if(still){tw.textContent=LOG[0];ok.classList.add('on')}
+ else (async()=>{await wait(1400);for(;;){const line=LOG[li++%LOG.length];ok.classList.remove('on');
+   for(let k=1;k<=line.length;k++){tw.textContent=line.slice(0,k);await wait(28+Math.random()*45)}
+   await wait(250);ok.classList.add('on');await wait(2200);
+   for(let k=line.length;k>=0;k-=2){tw.textContent=line.slice(0,k);await wait(12)}await wait(300)}})()}
+
+/* project tabs */
+{const ct=g('ctabs');ct.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const x of ct.children)x.setAttribute('aria-selected',x===b);
+  for(const p of document.querySelectorAll('.cp'))p.hidden=p.id!==b.dataset.p})}
+
+/* struck verbs */
+const verbs=document.querySelectorAll('.verb');
+if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}},{threshold:.6});verbs.forEach(v=>io.observe(v))}
+else verbs.forEach(v=>v.classList.add('on'));
+
+/* steps: progress line + active step */
+const steps=[...document.querySelectorAll('.st')],fill=g('fill'),sl=g('steps');
+function prog(){const b=sl.getBoundingClientRect(),c=innerHeight*.55;const f=Math.min(1,Math.max(0,(c-b.top)/b.height));fill.style.height=(f*(b.height-20))+'px';
+  for(const s of steps){const r=s.getBoundingClientRect();s.classList.toggle('on',r.top<c)}}
+addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+
+/* before / after */
+const EX=[
+ ['Soumission sur mesure',[['Lire la demande reçue par courriel',1,'résumée par l’IA'],['Enregistrer les plans dans le bon dossier',1,'classés seuls'],['Ressaisir le client dans le tableur',1,'rempli seul'],['Aviser l’estimateur',1,'tâche créée'],['Estimer le prix',0,''],['Relancer le client après 7 jours',1,'relance envoyée']]],
+ ['Rapport de chantier',[['Remplir le formulaire sur le téléphone',0,''],['Transférer les photos',1,'jointes seules'],['Monter le rapport',1,'généré'],['Nommer et classer le dossier',1,'classé seul'],['Valider et envoyer à l’assureur',0,''],['Suivre la réponse',1,'rappel prévu']]],
+ ['Accueil saisonnier',[['Confirmer l’embauche',0,''],['Envoyer contrat et formulaires',1,'envoyés seuls'],['Relancer les documents manquants',1,'relances seules'],['Créer les accès et l’horaire',1,'préparés'],['Accueillir la personne le premier jour',0,''],['Compiler la liste pour la paie',1,'compilée']]]
+];
+let ex=0,aft=true;
+const icP='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+const icA='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>';
+g('tabs').innerHTML=EX.map((x,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===0}">${x[0]}</button>`).join('');
+function drawEx(){
+  const s=EX[ex][1];
+  g('rows').innerHTML=s.map(r=>`<li class="r${r[1]?' auto':''}"><span class="ic">${aft&&r[1]?icA:icP}</span><span>${r[0]}</span><span class="tg">${r[2]}</span></li>`).join('');
+  g('demo').classList.toggle('after',aft);
+  const hand=aft?s.filter(r=>!r[1]).length:s.length;
+  g('sc').innerHTML=aft?`<em>${hand}</em> / ${s.length}`:`${hand} / ${s.length}`;
+  g('scp').textContent=aft?'étapes encore faites à la main. Le reste se fait seul.':'étapes faites à la main aujourd’hui.';
+  g('bBef').setAttribute('aria-pressed',!aft);g('bAft').setAttribute('aria-pressed',aft);
+  for(const b of g('tabs').children)b.setAttribute('aria-selected',+b.dataset.i===ex);
+}
+g('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ex=+b.dataset.i;drawEx()}});
+g('bBef').addEventListener('click',()=>{aft=false;drawEx()});
+g('bAft').addEventListener('click',()=>{aft=true;drawEx()});
+drawEx();
+
+/* calculator sentence */
+const nf=new Intl.NumberFormat('fr-CA',{maximumFractionDigits:0});
+const num=(id,d)=>{const v=parseFloat(g(id).value);return isFinite(v)&&v>0?v:d};
+function calc(){const y=num('p',4)*num('h',5)*48*num('a',40)/100;g('r1').textContent=nf.format(y)+' h';g('r2').textContent=nf.format(y*num('t',35))+' $'}
+for(const id of ['p','h','a','t'])g(id).addEventListener('input',calc);
+calc();
+
+g('f').addEventListener('submit',ev=>{ev.preventDefault();g('msg').textContent='Formulaire inactif dans cette version : rien n’a été envoyé.'});
+}
+</script>
+</body>
+</html>
