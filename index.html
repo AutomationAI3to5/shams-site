@@ -6,6 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>ShamS Automatisation · Optimisation et automatisation pour PME</title>
 <meta name="claude:search" content="Site web d'une page pour ShamS Automatisation, une offre de conseil en optimisation et automatisation de processus destinée aux PME, de facture éditoriale. Au défilement, des documents gris en désordre se rangent en courants de lumière bleue. Avant-après interactif d'un processus, démarche en cinq étapes, calculateur rédigé comme une phrase, forfaits, expérience et formulaire. Fond bleu encre, grand titre en serif léger.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,8 +45,8 @@ a{color:inherit}
 .note{font-size:13.5px;padding:8px 18px;text-align:center;color:var(--soft);border-bottom:1px solid var(--line)}
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:28px;min-height:66px}
-.logo{font:400 21px Newsreader,serif;text-decoration:none;display:flex;align-items:baseline;gap:10px}
-.logo i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block;align-self:center}
+.logo{text-decoration:none;display:flex;align-items:center;flex:none}.logo img{display:block;height:40px;width:auto}
+@media(max-width:560px){.logo img{height:34px}}
 nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
 nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}nav ul a:hover{color:var(--ink)}
 .link{display:inline-flex;align-items:center;gap:12px;min-height:46px;text-decoration:none;font-weight:500;position:relative;color:var(--ink);background:none;border:0;font-size:16px;cursor:pointer;padding:0}
@@ -54,7 +57,7 @@ nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}nav ul a:ho
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 @media(max-width:880px){nav ul{display:none}nav .link{margin-left:auto}}
 /* hero */
-.hero{min-height:calc(100svh - 106px);display:grid;grid-template-rows:auto 1fr auto;padding-block:28px clamp(28px,5vh,56px)}
+.hero{min-height:calc(100svh - 66px);display:grid;grid-template-rows:auto 1fr auto;padding-block:28px clamp(28px,5vh,56px)}
 .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
 .hero h1{align-self:center;padding-block:clamp(36px,8vh,96px)}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
@@ -68,7 +71,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 @media(max-width:860px){.base{grid-template-columns:minmax(0,1fr)}}
 /* sections */
 .sec{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,72px);padding-block:clamp(72px,11vw,160px);border-top:1px solid var(--line)}
-.lab{position:sticky;top:100px;align-self:start;font:italic 300 22px Newsreader,serif;color:var(--soft)}
+.lab{position:sticky;top:100px;align-self:start;font:italic 300 clamp(26px,2.3vw,34px)/1.15 Newsreader,serif;color:var(--soft)}
 .lab span{display:block;width:28px;height:1px;background:var(--acc);margin-bottom:14px}
 @media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}.lab{position:static}}
 .intro{font-size:clamp(18px,1.7vw,21px);color:#c9d3e4;max-width:56ch;margin-top:24px}
@@ -86,7 +89,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .dtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line)}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
 .tabs button,.sw button{font:500 15px "Inter Tight",sans-serif;background:none;color:var(--soft);border:1px solid transparent;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--line);background:var(--panel)}
+.tabs button{position:relative;border-color:var(--line);transition:color .3s,border-color .3s,background .3s}
+.tabs button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.tabs button::after{content:"";position:absolute;left:16px;right:16px;bottom:7px;height:1.5px;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.tabs.auto button[aria-selected=true]::after{animation:tabfill var(--tabT,4.6s) linear forwards}
+@keyframes tabfill{to{transform:scaleX(1)}}
 .sw{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .sw button{min-height:38px}
 .sw button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
@@ -140,7 +148,6 @@ summary h3{transition:color .3s}
 .ob p{color:var(--soft)}
 @media(max-width:700px){summary{grid-template-columns:minmax(0,1fr) 40px}summary .price{grid-column:1;grid-row:2}summary .pm{grid-column:2;grid-row:1}.ob{grid-template-columns:minmax(0,1fr)}}
 /* logo clock + hero clock */
-.logo svg{width:20px;height:20px;align-self:center;color:var(--acc)}
 /* featured case */
 .feat{margin-top:48px;border:1px solid var(--line);background:var(--panel);padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 48px}
 .feat .k{font-size:14px;color:var(--acc);letter-spacing:.02em;margin-bottom:14px}
@@ -289,7 +296,7 @@ html.hz #steps{display:none}
 <canvas id="cv" aria-hidden="true"></canvas>
 
 <nav class="pad"><div class="in max">
-  <a class="logo" href="#top"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.2" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="firm">ShamS Automatisation</span></a>
+  <a class="logo" href="#top" aria-label="ShamS Automatisation, retour en haut"><img src="img/logo-shams.svg" alt="ShamS Automatisation" width="132" height="40"></a>
   <ul>
     <li><a href="#avant-apres">Avant, après</a></li>
     <li><a href="#demarche">Démarche</a></li>
@@ -320,7 +327,7 @@ html.hz #steps{display:none}
       <div class="verb"><div class="serif">Compiler</div><p>Le rapport de la semaine, le suivi des commandes, les documents d'exportation, à la main.</p></div>
       <div class="verb"><div class="serif">Chercher</div><p>La bonne version du devis, la photo du chantier, la pièce jointe enfouie dans une boîte de courriel.</p></div>
     </div>
-    <p class="intro">En région, chaque employé compte. Ces quatre verbes, je les retire de leur semaine. Choisissez un exemple et basculez entre avant et après : ce qui reste humain, c'est là où votre équipe apporte vraiment quelque chose.</p>
+    <p class="intro">En région, chaque employé compte. Ces quatre verbes, je les retire de leur semaine. Ce qui reste humain, c'est là où votre équipe apporte vraiment quelque chose.</p>
     <div class="demo" id="demo">
       <div class="dtop">
         <div class="tabs" role="tablist" id="tabs"></div>
@@ -350,7 +357,7 @@ html.hz #steps{display:none}
   </div>
   <div class="pm" id="pm" aria-label="La démarche en carte de processus">
     <div class="pm-stick">
-      <div class="pm-head pad"><p class="pm-t"><span>Carte de processus</span> · faites défiler, la carte avance vers la droite</p><p class="pm-n"><b id="pmN">0</b> / 5</p></div>
+      <div class="pm-head pad"><p class="pm-t"><span>Carte de processus</span></p><p class="pm-n"><b id="pmN">0</b> / 5</p></div>
       <div class="pm-stage" id="pmStage">
         <div class="pm-lane l1"><span>Moi</span></div>
         <div class="pm-lane l2"><span>Vous et votre équipe</span></div>
@@ -464,7 +471,7 @@ html.hz #steps{display:none}
     <figure class="ph"><img src="img/martin.png" alt="Portrait de Martin, fondateur de ShamS Automatisation" width="800" height="800" loading="lazy"></figure>
     <div class="txt">
       <h2>Je m'appelle Martin.</h2>
-      <p>J'aime ce qui est complexe, et c'est souvent là que je vois le plus clair. Mon travail consiste à comprendre comment une organisation fonctionne vraiment, à trouver ce qui ralentit les gens et à le régler. Ma capacité d'analyse s'est construite au fil de mes années en entreprise, dans des organisations où tout est relié, et elle me permet de faire des liens qu'on ne voit pas toujours au premier coup d'oeil. Aujourd'hui, je me sers aussi de l'IA comme d'un collègue de plus.</p>
+      <p>J'aime ce qui est complexe, et c'est souvent là que je vois le plus clair. Mon travail consiste à comprendre comment une organisation fonctionne vraiment, à trouver ce qui ralentit les gens et à le régler. Ma capacité d'analyse s'est construite au fil de mes années en entreprise, dans des organisations où tout est relié, et elle me permet de faire des liens qu'on ne voit pas toujours au premier coup d'œil. Aujourd'hui, je me sers aussi de l'IA comme d'un collègue de plus.</p>
       <p>Shams veut dire « soleil » en arabe. C'est aussi le nom de Shams de Tabriz, le derviche du 13e siècle qui a guidé le poète Rumi. Les deux S du nom se répondent en miroir, comme les deux moitiés d'un soleil. C'est ce que je fais avec vos processus : les mettre en pleine lumière, pour qu'ils roulent ensuite tout seuls.</p>
       <p>Avec <span class="firm">ShamS Automatisation</span>, j'apporte cette façon de faire aux PME de la région : une analyse franche, des automatisations qui restent dans vos outils, et une équipe formée pour continuer sans moi.</p>
     </div>
@@ -490,7 +497,7 @@ html.hz #steps{display:none}
 </section>
 </main>
 
-<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · Là où ça s'éclaire.</span><span><a href="mailto:martin@shamsautomatisation.ca">martin@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · Case postale à venir · © 2026</span></div></footer>
+<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · Là où ça s'éclaire.</span><span><a href="mailto:martin@shamsautomatisation.ca">martin@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
 
 <canvas id="fc" aria-hidden="true"></canvas><div class="cur" id="cur"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span></div>
 
@@ -703,7 +710,12 @@ for(const f of document.querySelectorAll('.fig .serif')){
 
 /* struck verbs */
 const verbs=document.querySelectorAll('.verb');
-if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}},{threshold:.6});verbs.forEach(v=>io.observe(v))}
+if('IntersectionObserver' in window&&!still){
+  /* un verbe à la fois, dans l'ordre, même si plusieurs entrent d'un coup de molette */
+  const q=[];let busy=false;const vs=[...verbs];
+  const next=()=>{if(!q.length){busy=false;return}q.sort((a,b)=>vs.indexOf(a)-vs.indexOf(b));q.shift().classList.add('on');setTimeout(next,1150)};
+  const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){io.unobserve(en.target);q.push(en.target)}if(!busy&&q.length){busy=true;setTimeout(next,250)}},{threshold:1,rootMargin:'0px 0px -22% 0px'});
+  verbs.forEach(v=>io.observe(v))}
 else verbs.forEach(v=>v.classList.add('on'));
 
 /* steps: progress line + active step */
@@ -732,7 +744,15 @@ function drawEx(){
   g('bBef').setAttribute('aria-pressed',!aft);g('bAft').setAttribute('aria-pressed',aft);
   for(const b of g('tabs').children)b.setAttribute('aria-selected',+b.dataset.i===ex);
 }
-g('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ex=+b.dataset.i;drawEx()}});
+g('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopAuto();ex=+b.dataset.i;drawEx()}});
+/* les exemples défilent seuls tant que la personne n'a pas choisi : elle voit qu'on peut alterner */
+let autoT=0,autoOn=!still;const tabsEl=g('tabs');
+function tick(){ex=(ex+1)%EX.length;drawEx();tabsEl.classList.remove('auto');void tabsEl.offsetWidth;tabsEl.classList.add('auto')}
+function startAuto(){if(!autoOn||autoT)return;tabsEl.classList.remove('auto');void tabsEl.offsetWidth;tabsEl.classList.add('auto');autoT=setInterval(tick,4600)}
+function pauseAuto(){clearInterval(autoT);autoT=0;tabsEl.classList.remove('auto')}
+function stopAuto(){autoOn=false;pauseAuto()}
+g('bBef').addEventListener('click',stopAuto);g('bAft').addEventListener('click',stopAuto);
+if('IntersectionObserver' in window&&!still)new IntersectionObserver(es=>{for(const en of es)en.isIntersecting?startAuto():pauseAuto()},{threshold:.55}).observe(g('demo'));
 g('bBef').addEventListener('click',()=>{aft=false;drawEx()});
 g('bAft').addEventListener('click',()=>{aft=true;drawEx()});
 drawEx();
@@ -744,7 +764,7 @@ function calc(){const y=num('p',4)*num('h',5)*48*num('a',40)/100;g('r1').textCon
 for(const id of ['p','h','a','t'])g(id).addEventListener('input',calc);
 calc();
 
-g('f').addEventListener('submit',ev=>{ev.preventDefault();g('msg').textContent='Formulaire inactif dans cette version : rien n’a été envoyé.'});
+g('f').addEventListener('submit',ev=>{ev.preventDefault();g('msg').textContent='Le formulaire n’est pas encore actif : écrivez-moi à martin@shamsautomatisation.ca.'});
 }
 </script>
 </body>
