@@ -15,7 +15,7 @@ html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:80px;transit
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;transition:background .6s}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 #cv{position:fixed;inset:0;z-index:0;pointer-events:none}
-#bp{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:color-mix(in srgb,#4f8bff 70%,#fff);opacity:.3;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+#bp{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:color-mix(in srgb,#4f8bff 70%,#fff);opacity:.15;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
 #bpsvg{position:absolute;left:0;top:0;width:100%;height:220vh;will-change:transform}
 #bp .ink{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
 #bp .lb{fill:currentColor;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
@@ -27,7 +27,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 #bp .gr2{stroke:currentColor;stroke-width:.8;opacity:.6}
 #bp .ht{stroke:currentColor;stroke-width:.8}
 #bp .fl{fill:currentColor;stroke:none}
-@media(max-width:700px){#bp{opacity:.24}}
+@media(max-width:700px){#bp{opacity:.12}}
 header,main,footer,nav,.note{position:relative;z-index:1}
 h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.02;margin:0;letter-spacing:-.015em;font-optical-sizing:auto}
 h1{font-size:clamp(52px,9.4vw,148px);letter-spacing:-.03em;line-height:.95}
@@ -229,6 +229,52 @@ footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 2
 .tw .car{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur,#fc{display:none!important}}
+/* la démarche en carte de processus horizontale (grand écran seulement) */
+.pm{display:none}
+html.hz .pm{display:block;grid-column:1/-1;position:relative;z-index:2;width:100vw;margin-left:calc(50% - 50vw);margin-top:24px}
+html.hz #steps{display:none}
+.pm-stick{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding-top:66px;border-block:1px solid var(--line)}
+.pm-stick::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 1px 1px,rgba(170,190,230,.16) 1px,transparent 0);background-size:22px 22px}
+.pm-stick::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background-image:radial-gradient(circle at 1px 1px,var(--acc) 1px,transparent 0);background-size:22px 22px;-webkit-mask-image:radial-gradient(240px circle at var(--lx,50%) var(--ly,50%),#000,transparent 70%);mask-image:radial-gradient(240px circle at var(--lx,50%) var(--ly,50%),#000,transparent 70%)}
+.pm-stick.lit::after{opacity:.55}
+.pm-head{display:flex;justify-content:space-between;align-items:baseline;padding-block:18px 6px;position:relative;z-index:2}
+.pm-t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}.pm-t span{color:var(--acc)}
+.pm-n{font:italic 300 30px Newsreader,serif;color:var(--soft)}.pm-n b{font-weight:300;color:var(--ink)}
+.pm-stage{position:relative;margin-block:10px}
+.pm-lane{position:absolute;left:0;right:0;height:50%;border-top:1px solid var(--line);z-index:1;pointer-events:none}
+.pm-lane.l1{top:0}.pm-lane.l2{top:50%;border-bottom:1px solid var(--line)}
+.pm-lane span{position:absolute;left:max(5vw,18px);top:12px;font:italic 300 17px Newsreader,serif;color:var(--soft);background:var(--bg);padding:2px 10px 2px 0}
+.pm-track{position:absolute;top:0;bottom:0;left:0;will-change:transform}
+.pm-wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.pm-wires path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pm-wires .bed{stroke:var(--line);stroke-width:1.2}
+.pm-wires .go{stroke:var(--acc);stroke-width:1.6;transition:opacity .35s,stroke-width .35s}
+.pm-wires .alt{stroke-dasharray:3 7}
+.pm-wires .hd{fill:var(--acc)}
+.pm-wires .lbl{fill:var(--soft);font:italic 300 15px Newsreader,serif}
+.pm-wires .tok{fill:var(--acc)}.pm-wires .tokg{fill:var(--acc);opacity:.3;filter:blur(6px)}
+.pm-track.hov .go{opacity:.25}.pm-track.hov .go.hl{opacity:1;stroke-width:2.4}
+.pn{position:absolute;transform:translateY(-50%)}
+.cd{width:400px;padding:22px 24px 20px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 88%,#1a2a55);--mx:50%;--my:50%;transition:border-color .5s,box-shadow .5s,opacity .6s;opacity:.38;transform-style:preserve-3d;cursor:default}
+.cd::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx) var(--my),color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%)}
+.cd:hover::before{opacity:1}
+.cd.on{opacity:1;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.cd.now{box-shadow:0 0 0 1px var(--acc),0 18px 60px -20px color-mix(in srgb,var(--acc) 45%,transparent)}
+.cd h3{font-size:28px;margin-bottom:12px}.cd h3 span{font-style:italic;color:var(--acc);margin-right:10px}
+.cd p{color:var(--soft);font-size:15px;line-height:1.55}
+.cd small{display:block;margin-top:12px;font-size:13.5px;color:var(--acc)}
+.ev{display:flex;align-items:center;gap:16px;width:250px;opacity:.5;transition:opacity .6s}.ev.on{opacity:1}
+.ev i{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--acc)}
+.ev.end i{border-width:4px;box-shadow:0 0 24px color-mix(in srgb,var(--acc) 50%,transparent)}
+.ev p{font:300 21px/1.15 Newsreader,serif}.ev small{display:block;margin-top:6px;font:14px "Inter Tight",sans-serif;color:var(--soft)}
+.gw{width:170px;opacity:.5;transition:opacity .6s}.gw.on{opacity:1}
+.gw i{display:block;width:54px;height:54px;margin-left:8px;border:1.5px solid var(--acc);transform:rotate(45deg)}
+.gw p{position:absolute;left:0;bottom:calc(100% + 22px);width:170px;font:italic 300 17px/1.2 Newsreader,serif}
+.pm-foot{padding-block:8px 22px;position:relative;z-index:2}
+.pm-bar{height:1px;background:var(--line);position:relative}.pm-bar i{position:absolute;left:0;top:0;height:1px;width:0;background:var(--acc)}
+.pm-ticks{display:flex;justify-content:space-between;margin-top:10px}
+.pm-ticks button{font:13px "Inter Tight",sans-serif;color:var(--soft);background:none;border:0;padding:4px 0;cursor:pointer;transition:color .3s}
+.pm-ticks button.on{color:var(--ink)}.pm-ticks button:hover{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -301,6 +347,27 @@ footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 2
       <li class="st"><h3><span>4</span>Intégrer l'IA</h3><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.<small>Quand vos outils le permettent</small></p></li>
       <li class="st"><h3><span>5</span>Accompagner le changement</h3><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.<small>Gestion du changement · Aucune dépendance envers moi</small></p></li>
     </ol>
+  </div>
+  <div class="pm" id="pm" aria-label="La démarche en carte de processus">
+    <div class="pm-stick">
+      <div class="pm-head pad"><p class="pm-t"><span>Carte de processus</span> · faites défiler, la carte avance vers la droite</p><p class="pm-n"><b id="pmN">0</b> / 5</p></div>
+      <div class="pm-stage" id="pmStage">
+        <div class="pm-lane l1"><span>Moi</span></div>
+        <div class="pm-lane l2"><span>Vous et votre équipe</span></div>
+        <div class="pm-track" id="pmTrack">
+          <svg class="pm-wires" id="pmWires" aria-hidden="true"></svg>
+          <div class="pn ev" data-x="40" data-l="2" id="pS"><i></i><p>Votre PME aujourd'hui<small>Le travail tel qu'il se fait vraiment</small></p></div>
+          <article class="pn cd" data-x="330" data-l="1" id="p1"><h3><span>1</span>Analyser la situation</h3><p>J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.</p><small>En visio par défaut, sur place au besoin</small></article>
+          <article class="pn cd" data-x="840" data-l="1" id="p2"><h3><span>2</span>Identifier les gains</h3><p>Je chiffre les heures perdues et je simplifie avant d'automatiser.</p><small>Optimisation de processus</small></article>
+          <article class="pn cd" data-x="1300" data-l="1" id="p3"><h3><span>3</span>Automatiser</h3><p>Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.</p><small>Dans vos outils actuels</small></article>
+          <div class="pn gw" data-x="1800" data-l="1" id="pG"><i></i><p>Vos outils offrent de l'IA?</p></div>
+          <article class="pn cd" data-x="2010" data-l="1" id="p4"><h3><span>4</span>Intégrer l'IA</h3><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.</p><small>Quand vos outils le permettent</small></article>
+          <article class="pn cd" data-x="2500" data-l="2" id="p5"><h3><span>5</span>Accompagner le changement</h3><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.</p><small>Gestion du changement</small></article>
+          <div class="pn ev end" data-x="3000" data-l="2" id="pE"><i></i><p>Votre équipe, autonome<small>Aucune dépendance envers moi</small></p></div>
+        </div>
+      </div>
+      <div class="pm-foot pad"><div class="pm-bar"><i id="pmBar"></i></div><div class="pm-ticks" id="pmTicks"></div></div>
+    </div>
   </div>
 </section>
 
@@ -444,21 +511,24 @@ let acc=[227,173,79];const bgc=[79,139,255];
 
 /* blueprint layer: slow parallax tied to scroll */
 const bps=g('bpsvg');
-function bpMove(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bps.style.transform=`translate3d(0,${-(scrollY/max)*innerHeight*1.2}px,0)`}
+function bpMove(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bps.style.transform=`translate3d(0,${-(scrollY/max)*innerHeight*.3}px,0)`}
 addEventListener('scroll',bpMove,{passive:true});addEventListener('resize',bpMove);bpMove();
 
 /* canvas: grey documents in disorder become blue streams as you scroll */
 const cv=g('cv'),cx=cv.getContext('2d');
 const L=7;let D=1,W=0,H=0,P=[],t=0,last=0,hrs=0,mx=-999,my=-999;
 const rnd=(a,b)=>a+Math.random()*(b-a);
-function seed(n){P=Array.from({length:n},(_,k)=>({x:rnd(0,W),y:rnd(0,H),vx:rnd(-.18,.18),vy:rnd(-.14,.14),r:rnd(0,6.28),vr:rnd(-.004,.004),s:rnd(.7,1.3),l:k%L,u:Math.random(),sp:rnd(.00008,.00018),ox:0,oy:0}))}
-function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const n=W<700?90:200;if(P.length!==n)seed(n)}
+function seed(n){P=Array.from({length:n},(_,k)=>({x:rnd(0,W),y:rnd(0,H),vx:rnd(-.07,.07),vy:rnd(-.05,.05),r:rnd(0,6.28),vr:rnd(-.001,.001),s:rnd(.7,1.3),l:k%L,u:Math.random(),sp:rnd(.00008,.00016),ox:0,oy:0}))}
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;const n=W<700?100:240;if(P.length!==n)seed(n)}
 const ease=x=>x<.5?4*x*x*x:1-((-2*x+2)**3)/2;
-const laneY=(l,u)=>H*(.14+.72*l/(L-1))+Math.sin(u*7.4+l*1.3+t*.0006)*H*.045;
+const laneY=(l,u)=>H*(.14+.72*l/(L-1))+Math.sin(u*7.4+l*1.3+t*.0003)*H*.025;
 function frame(now){
   const dt=Math.min(50,now-last||16);last=now;t+=dt;
   const m=Math.min(1,Math.max(0,scrollY/(H*1.4))),e=ease(m);
-  cv.style.opacity=1-.4*Math.min(1,Math.max(0,(scrollY-H*1.6)/H));
+  const stopEl=document.documentElement.classList.contains('hz')?g('pm'):g('demarche'),stopY=stopEl.getBoundingClientRect().top+scrollY;
+  /* les papiers restent jusqu'à la carte de processus, puis s'effacent juste avant qu'elle se fige */
+  const fo=1-Math.min(1,Math.max(0,(scrollY-(stopY-H*.6))/(H*.6)));cv.style.opacity=fo;
+  if(fo<=0){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!still)requestAnimationFrame(frame);return}
   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
   for(const p of P){
     p.x+=p.vx*dt/16;p.y+=p.vy*dt/16;p.r+=p.vr*dt/16;
@@ -467,14 +537,14 @@ function frame(now){
     const qx=p.u*(W+120)-60,qy=laneY(p.l,p.u),dy=laneY(p.l,p.u+.01)-qy;
     let X=p.x+(qx-p.x)*e,Y=p.y+(qy-p.y)*e;
     const ddx=X-mx,ddy=Y-my,dd=ddx*ddx+ddy*ddy;
-    if(dd<14000){const f=(1-dd/14000)*2.4,q=Math.sqrt(dd)+1;p.ox+=ddx/q*f;p.oy+=ddy/q*f}
+    if(dd<14000){const f=(1-dd/14000)*1.1,q=Math.sqrt(dd)+1;p.ox+=ddx/q*f;p.oy+=ddy/q*f}
     p.ox*=.92;p.oy*=.92;X+=p.ox;Y+=p.oy;
     let rr=((p.r%6.283)+6.283)%6.283;if(rr>3.1416)rr-=6.283;
     const R=rr+(Math.atan2(dy,(W+120)*.01)-rr)*e;
     const w=(12+10*e)*p.s,h=(16-14*e)*p.s;
     const c0=[150,162,182],c=c0.map((v,i)=>v+(bgc[i]-v)*e);
     const co=Math.cos(R)*D,si=Math.sin(R)*D;cx.setTransform(co,si,-si,co,X*D,Y*D);
-    cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${.2+.32*e})`;
+    cx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${.12+.2*e})`;
     cx.fillRect(-w/2,-h/2,w,h);
     if(e<.5){cx.fillStyle=`rgba(5,11,24,${.35*(1-e/.5)})`;for(let j=0;j<3;j++)cx.fillRect(-w/2+2*p.s,-h/2+(4+j*3.4)*p.s,w-(4+j)*p.s,1)}
   }
@@ -486,6 +556,71 @@ function frame(now){
 size();addEventListener('resize',size);
 if(still){addEventListener('scroll',()=>frame(performance.now()),{passive:true});frame(16)}
 else{requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{last=performance.now()})}
+
+/* la démarche en carte de processus : défilement vers la droite, liens qui se tracent, cartes qui suivent la souris */
+(()=>{
+  const ok=()=>fine&&!still&&innerWidth>=1000&&innerHeight>=680;
+  const pm=g('pm'),stick=pm.querySelector('.pm-stick'),stage=g('pmStage'),track=g('pmTrack'),wires=g('pmWires'),bar=g('pmBar'),ticks=g('pmTicks'),nn=g('pmN');
+  const nodes=[...track.querySelectorAll('.pn')],by=id=>g(id),NS='http://www.w3.org/2000/svg';
+  const cards=['p1','p2','p3','p4','p5'].map(by);
+  const links=[['pS','p1'],['p1','p2'],['p2','p3'],['p3','pG'],['pG','p4','Oui'],['pG','p5','Non',1],['p4','p5'],['p5','pE']];
+  let W=[],span=0,trackW=0,on=false,top0=0;
+  cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${i+1}. ${c.querySelector('h3').lastChild.textContent}`;
+    b.addEventListener('click',()=>{const x=parseFloat(c.dataset.x)+200-innerWidth*.5,p=Math.max(0,Math.min(1,x/span));scrollTo({top:top0+p*span,behavior:'smooth'})});ticks.append(b)});
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  function route(a,b,alt){ /* elbow connectors, like a real process map */
+    const r=14,ax=a.x+a.w,ay=a.y,bx=b.x,by=b.y;
+    if(alt){const mx=a.x+a.w/2;return `M${mx} ${a.y+a.h/2}V${by-r}Q${mx} ${by} ${mx+r} ${by}H${bx}`}
+    if(Math.abs(ay-by)<2)return `M${ax} ${ay}H${bx}`;
+    const mx=(ax+bx)/2,s=by>ay?1:-1;
+    return `M${ax} ${ay}H${mx-r}Q${mx} ${ay} ${mx} ${ay+s*r}V${by-s*r}Q${mx} ${by} ${mx+r} ${by}H${bx}`}
+  function layout(){
+    on=ok();root.classList.toggle('hz',on);if(!on)return;
+    const H=stage.clientHeight,lane=l=>l==1?H*.25:H*.75;
+    nodes.forEach(n=>{n.style.left=n.dataset.x+'px';n.style.top=lane(+n.dataset.l)+'px'});
+    trackW=Math.max(...nodes.map(n=>parseFloat(n.dataset.x)+n.offsetWidth))+innerWidth*.35;
+    track.style.width=trackW+'px';wires.setAttribute('width',trackW);wires.setAttribute('height',H);
+    span=Math.max(0,trackW-innerWidth);pm.style.height=(span+innerHeight)+'px';
+    const box=n=>({x:n.offsetLeft,y:n.offsetTop,w:n.offsetWidth,h:n.offsetHeight,cy:n.offsetTop});
+    const pos=n=>{const b=box(n),gw=n.classList.contains('gw'),ev=n.classList.contains('ev');
+      return{x:b.x,w:gw?70:b.w,y:b.y,h:gw?76:ev?46:b.h,id:n.id}};
+    wires.textContent='';W=[];
+    links.forEach(([f,t,lab,alt])=>{const A=pos(by(f)),B=pos(by(t)),d=route(A,B,alt);
+      const bed=mk('path',{d,class:'bed'+(alt?' alt':'')}),go=mk('path',{d,class:'go'+(alt?' alt':'')});wires.append(bed,go);
+      const L=go.getTotalLength();if(!alt){go.style.strokeDasharray=`${L} ${L+4}`;go.style.strokeDashoffset=L}else go.style.opacity=0;
+      const end=go.getPointAtLength(L),hd=mk('circle',{cx:end.x,cy:end.y,r:3,class:'hd'});hd.style.opacity=0;wires.append(hd);
+      let tx=null;if(lab){const p=go.getPointAtLength(alt?L*.3:Math.min(60,L*.5));tx=mk('text',{x:p.x+(alt?12:4),y:p.y+(alt?0:-12),class:'lbl','text-anchor':'start'});tx.textContent=lab;wires.append(tx)}
+      const x0=Math.min(A.x+A.w,B.x),x1=Math.max(B.x,x0+1);
+      W.push({go,hd,L,alt,f,t,x0:alt?A.x+A.w/2:A.x+A.w,x1:B.x})});
+    const tg=mk('circle',{r:10,class:'tokg'}),tk=mk('circle',{r:3.4,class:'tok'});wires.append(tg,tk);W.tok=[tg,tk];
+    top0=pm.getBoundingClientRect().top+scrollY;update()}
+  function update(){
+    if(!on)return;
+    const p=span?Math.max(0,Math.min(1,(scrollY-top0)/span)):0,tx=-p*span;track.style.transform=`translate3d(${tx}px,0,0)`;
+    bar.style.width=p*100+'%';
+    const fr=-tx+innerWidth*(.3+.4*p);let tokP=null;
+    for(const w of W){const f=Math.max(0,Math.min(1,(fr-w.x0)/Math.max(1,w.x1-w.x0)));
+      if(w.alt)w.go.style.opacity=f;else{w.go.style.strokeDashoffset=w.L*(1-f);if(f>0&&f<1&&!tokP)tokP=w.go.getPointAtLength(w.L*f)}
+      w.hd.style.opacity=f>=1?1:0}
+    const [tg,tk]=W.tok;for(const c of [tg,tk]){c.style.opacity=tokP?1:0;if(tokP){c.setAttribute('cx',tokP.x);c.setAttribute('cy',tokP.y)}}
+    let n=0;nodes.forEach(nd=>{const x=parseFloat(nd.dataset.x),o=x<fr;nd.classList.toggle('on',o)});
+    cards.forEach((c,i)=>{if(c.classList.contains('on'))n=i+1});
+    cards.forEach((c,i)=>c.classList.toggle('now',i+1===n));nn.textContent=n;
+    [...ticks.children].forEach((b,i)=>b.classList.toggle('on',i<n))}
+  /* la souris éclaire la grille et fait pencher les cartes vers elle */
+  stick.addEventListener('pointermove',ev=>{const r=stick.getBoundingClientRect();stick.style.setProperty('--lx',ev.clientX-r.left+'px');stick.style.setProperty('--ly',ev.clientY-r.top+'px');stick.classList.add('lit')});
+  stick.addEventListener('pointerleave',()=>stick.classList.remove('lit'));
+  cards.forEach(c=>{
+    c.addEventListener('pointermove',ev=>{const r=c.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+      c.style.transform=`translateY(-50%) perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg)`});
+    c.addEventListener('pointerenter',()=>{track.classList.add('hov');for(const w of W)if(w.f===c.id||w.t===c.id)w.go.classList.add('hl')});
+    c.addEventListener('pointerleave',()=>{c.style.transform='';track.classList.remove('hov');for(const w of W)w.go.classList.remove('hl')})});
+  let kd=0;const re=()=>{clearTimeout(kd);kd=setTimeout(layout,150)};
+  layout();addEventListener('scroll',update,{passive:true});addEventListener('resize',re);
+  if(document.fonts)document.fonts.ready.then(re);
+  if('ResizeObserver' in window)new ResizeObserver(()=>{if(on)top0=pm.getBoundingClientRect().top+scrollY}).observe(document.querySelector('main'));
+})();
 
 /* fluid cursor + magnetic links (desktop only) */
 const cur=g('cur');
@@ -515,10 +650,10 @@ if(fine&&!still){
   root.classList.add('sm');
   let ty=scrollY,cy=scrollY,run=false;
   const maxY=()=>document.documentElement.scrollHeight-innerHeight;
-  const step=()=>{cy+=(ty-cy)*.085;if(Math.abs(ty-cy)<.4){cy=ty;run=false}window.scrollTo(0,cy);if(run)requestAnimationFrame(step)};
+  const step=()=>{cy+=(ty-cy)*.068;if(Math.abs(ty-cy)<.4){cy=ty;run=false}window.scrollTo(0,cy);if(run)requestAnimationFrame(step)};
   const go=y=>{ty=Math.max(0,Math.min(maxY(),y));if(!run){run=true;cy=scrollY;requestAnimationFrame(step)}};
   addEventListener('wheel',ev=>{if(ev.ctrlKey||ev.target.closest('textarea'))return;ev.preventDefault();
-    const d=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?innerHeight:1);go((run?ty:scrollY)+d)},{passive:false});
+    const d=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?innerHeight:1);go((run?ty:scrollY)+d*1.12)},{passive:false});
   addEventListener('scroll',()=>{if(!run){ty=cy=scrollY}},{passive:true});
   document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=id?document.getElementById(id):null;
     if(!el&&id!=='top')return;ev.preventDefault();go(el&&id!=='top'?el.getBoundingClientRect().top+scrollY-80:0)});
