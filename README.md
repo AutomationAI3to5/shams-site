@@ -15,6 +15,12 @@ Le site est hébergé sur Netlify (projet « shamsautomatisation », domaine sha
 - Aucune commande de build
 - Dossier publié : la racine du dépôt
 
+## Publication
+
+Chaque push sur la branche `main` publie le site automatiquement sur Netlify. Il n'y a rien d'autre à faire : Netlify récupère le dernier commit et met le site à jour en quelques instants.
+
+Pour vérifier une publication, ouvrez Deploys dans Netlify. Si une publication échoue, utilisez Trigger deploy, puis Deploy site, pour relancer à partir du dernier commit.
+
 ## Version de travail
 
 Le site est en révision. Il n'est pas indexé par Google : `index.html` contient la balise `noindex, nofollow` et `robots.txt` bloque tous les robots.
