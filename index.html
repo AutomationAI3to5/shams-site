@@ -395,6 +395,30 @@ html.hz #steps{display:none}
   </div>
 </section>
 
+<section class="sec max" id="demarrage">
+  <p class="lab"><span></span>Vous démarrez?</p>
+  <div>
+    <h2>Partir du bon pied, <em>dès le premier jour</em>.</h2>
+    <p class="intro">Vous lancez votre entreprise, ou vous travaillez encore avec un Gmail gratuit, un tableur et des textos? Je vous monte un bureau complet et fiable dès le départ, pour ne pas avoir à tout réparer plus tard.</p>
+    <div class="feat">
+      <div>
+        <p class="k">Bureau clé en main</p>
+        <h3>Un vrai bureau, sans <em>rien à bricoler</em>.</h3>
+        <p>Je l'installe sur Google Workspace, une suite simple et abordable pour une petite entreprise. La licence est à votre nom : vous possédez tout, sans dépendre de moi.</p>
+        <p><b style="font-weight:500;color:var(--ink)">Prix de lancement : 1 000 $</b>, pour les premiers clients. Ce qui dépasse le contenu inclus est convenu avec vous avant de commencer et facturé en plus.</p>
+        <p style="margin-top:22px"><a class="link mag" href="#contact">Parlons de votre démarrage <b>→</b></a></p>
+      </div>
+      <ol>
+        <li><div><b>Courriel à votre nom</b><span>Votre adresse professionnelle, votre agenda et un Drive bien classé.</span></div></li>
+        <li><div><b>Un tableau de suivi</b><span>Vos clients, vos soumissions et vos factures à relancer, au même endroit.</span></div></li>
+        <li><div><b>Trois automatisations de départ</b><span>Par exemple, une demande reçue sur votre site crée la fiche client et envoie l'accusé de réception.</span></div></li>
+        <li><div><b>L'IA prête à servir</b><span>Préparée avec vos gabarits de soumission et vos réponses types.</span></div></li>
+        <li><div><b>Formation et guide</b><span>Vous savez vous en servir dès la première semaine.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="sec max" id="experience">
   <p class="lab"><span></span>L'expérience</p>
   <div>
@@ -411,7 +435,7 @@ html.hz #steps{display:none}
       </div>
       <p class="dnote" id="cnote"></p>
     </div>
-    <p class="kit"><b>Mes outils :</b> analyse de processus, gestion de projet et du changement, SharePoint, Power Automate, Teams, Outlook et assistants IA. Chez vous, je pars de votre environnement, Microsoft, Google ou autre. <b>Ce que je ne fais pas, et c'est voulu :</b> pas d'applications sur mesure, pas de refonte de votre logiciel de gestion, pas de licence à ajouter. Si vous en avez besoin, je vous réfère à la bonne personne.</p>
+    <p class="kit"><b>Mes outils :</b> analyse de processus, gestion de projet et du changement, SharePoint, Power Automate, Teams, Outlook et assistants IA. Chez vous, je pars de votre environnement, Microsoft, Google ou autre. <b>Ce que je ne fais pas, et c'est voulu :</b> pas d'applications sur mesure, pas de refonte de votre logiciel de gestion, pas de nouvelle licence quand vos outils actuels suffisent. Si vous en avez besoin, je vous réfère à la bonne personne.</p>
   </div>
 </section>
 
@@ -626,7 +650,7 @@ if('IntersectionObserver' in window&&!still){
         c.replaceWith(f)}
       else if(c.nodeType===1)walk(c)}};walk(el);el.classList.add('split')};
   document.querySelectorAll('main h2').forEach(split);
-  const groups=[['.intro'],['.verb'],['.demo'],['.st'],['.sentence','.fine'],['details'],['.cases','.kit'],['.ph','.ab .txt p'],['form label','form .full','.coords']];
+  const groups=[['.intro'],['.verb'],['.demo'],['.st'],['.sentence','.fine'],['details'],['.feat'],['.cases','.kit'],['.ph','.ab .txt p'],['form label','form .full','.coords']];
   for(const sel of groups){document.querySelectorAll(sel.join(',')).forEach((el,k,all)=>{el.classList.add('rv');
     const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(Math.min(5,sib.indexOf(el))*.08)+'s')})}
   const ro=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
