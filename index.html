@@ -537,7 +537,7 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
       <button type="button" class="door" data-p="b" aria-pressed="false"><span class="dk">Aidez-moi à trouver</span><span class="ds">Cinq questions à cocher, une première piste à la fin.</span><b>→</b></button>
     </div>
     <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="adresse" novalidate data-path="">
-      <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir<input name="adresse" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="form-name" value="contact"><input type="hidden" id="fsub" name="subject" value="Demande reçue sur le site ShamS"><p hidden><label>Ne pas remplir<input name="adresse" tabindex="-1" autocomplete="off"></label></p>
       <input type="hidden" name="parcours" id="fpath"><input type="hidden" name="reponses" id="fans">
       <label class="full pa">La tâche qui vous prend le plus de temps<textarea id="fx" name="tache"></textarea></label>
       <div class="full pb wiz" id="wiz">
@@ -942,6 +942,7 @@ f.addEventListener('submit',ev=>{ev.preventDefault();const msg=g('msg'),btn=f.qu
   const mail=g('fm').value.trim(),tel=g('ft').value.trim();
   if(!mail&&!tel){msg.textContent='Laissez votre courriel ou votre téléphone pour que je puisse vous répondre.';(g('fm')).focus();return}
   if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg.textContent='Ce courriel semble incomplet.';g('fm').focus();return}
+  const qui=[g('fn').value.trim(),g('fe').value.trim()].filter(Boolean).join(', ')||mail||tel;g('fsub').value='Demande de '+qui;
   btn.disabled=true;msg.textContent='Envoi en cours…';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
    .then(r=>{if(!r.ok)throw 0;f.classList.add('sent');msg.textContent='Merci, c’est bien reçu. Je vous réponds bientôt.';f.reset();g('fpath').value=f.dataset.path==='a'?'Je sais ce qui me ralentit':f.dataset.path==='b'?'Aidez-moi à trouver':''})
