@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>ShamS Automatisation · Optimisation et automatisation pour PME</title>
 <meta name="claude:search" content="Site web d'une page pour ShamS Automatisation, une offre de conseil en optimisation et automatisation de processus destinée aux PME, de facture éditoriale. Au défilement, des documents gris en désordre se rangent en courants de lumière bleue. Avant-après interactif d'un processus, démarche en cinq étapes, calculateur rédigé comme une phrase, forfaits, expérience et formulaire. Fond bleu encre, grand titre en serif léger.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -49,6 +48,9 @@ nav .in{display:flex;align-items:center;gap:28px;min-height:66px}
 @media(max-width:560px){.logo img{height:34px}}
 nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
 nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}nav ul a:hover{color:var(--ink)}
+nav ul a{position:relative}nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1.5px;background:var(--acc);box-shadow:0 0 10px var(--acc);transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+nav ul a.on{color:var(--acc)}nav ul a.on::after{transform:none}
+nav .link.on{box-shadow:0 0 0 1px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 45%,transparent)}
 .link{display:inline-flex;align-items:center;gap:12px;min-height:46px;text-decoration:none;font-weight:500;position:relative;color:var(--ink);background:none;border:0;font-size:16px;cursor:pointer;padding:0}
 .link::after{content:"";position:absolute;left:0;right:34px;bottom:8px;height:1px;background:currentColor;transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}
 .link:hover::after{transform:scaleX(0)}
@@ -56,10 +58,13 @@ nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}nav ul a:ho
 .link:hover b{background:var(--acc);color:var(--bg)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 @media(max-width:880px){nav ul{display:none}nav .link{margin-left:auto}}
+.jump{display:none}
+@media(max-width:880px){html{scroll-padding-top:122px}.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 11px;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 28px),transparent)}.jump::-webkit-scrollbar{display:none}.jump a{flex:none;font-size:14px;line-height:1;padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);text-decoration:none;white-space:nowrap;transition:color .25s,background .25s,border-color .25s}.jump a:first-child{margin-left:14px}.jump a:last-child{margin-right:28px}.jump a.on{color:var(--bg);background:var(--acc);border-color:var(--acc)}}
 /* hero */
 .hero{min-height:calc(100svh - 66px);display:grid;grid-template-rows:auto 1fr auto;padding-block:28px clamp(28px,5vh,56px)}
 .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14.5px;color:var(--soft)}
 .hero h1{align-self:center;padding-block:clamp(36px,8vh,96px)}
+.hero h1.slg{font-size:clamp(38px,5.6vw,92px);line-height:1.02}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln>span{display:block;animation:rise 1.2s cubic-bezier(.2,.8,.1,1) both}
 .ln:nth-child(2)>span{animation-delay:.12s}
@@ -199,10 +204,52 @@ form input,form textarea{font:300 24px Newsreader,serif;color:var(--ink);backgro
 form input:focus,form textarea:focus{border-bottom-color:var(--acc);outline:none}
 form textarea{min-height:90px;resize:vertical}
 #msg{grid-column:1/-1;color:var(--acc);font-size:15px;min-height:1.5em}
-.coords{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px;font-size:15px}
+.cdir{margin-top:40px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.coords{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:14px;font-size:15px}
 .coords span{color:var(--soft);margin-right:8px}
 .coords a,footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s}.coords a:hover,footer a:hover{border-bottom-color:var(--acc)}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+/* formulaire à deux portes */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.door{position:relative;text-align:left;display:flex;flex-direction:column;gap:6px;padding:22px 64px 22px 22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .3s,background .3s,transform .3s}
+.door:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.door .dk{font:300 26px/1.15 Newsreader,serif}
+.door .ds{font-size:14.5px;color:var(--soft)}
+.door b{position:absolute;right:20px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);font-weight:400;transition:background .3s,color .3s,rotate .3s}
+.door[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.door[aria-pressed="true"] b{background:var(--acc);color:var(--bg);rotate:90deg}
+.doors.picked .door[aria-pressed="false"]{opacity:.55}
+#f[data-path=""] .pa,#f[data-path=""] .pb,#f[data-path=""] .ct,#f[data-path="a"] .pb,#f[data-path="b"] .pa,#f[data-path="b"]:not(.done) .ct{display:none}
+#f[data-path=""] #msg{display:none}
+.wiz{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}
+.wbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+.wbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.8,.1,1)}
+.wstep{margin:0;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.wq{margin:6px 0 4px;font:300 clamp(24px,2.4vw,32px)/1.2 Newsreader,serif}
+.wh{margin:0 0 16px;font-size:14.5px;color:var(--soft)}
+.wopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{text-align:left;display:flex;flex-direction:column;gap:2px;padding:14px 16px;min-height:56px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:border-color .25s,background .25s}
+.opt small{font-size:13.5px;color:var(--soft)}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.wnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.wback{background:none;border:0;color:var(--soft);font:inherit;font-size:15px;cursor:pointer;padding:8px 0}
+.wback:hover{color:var(--ink)}
+.wback[disabled]{visibility:hidden}
+#wnext[disabled]{opacity:.35;pointer-events:none}
+.wiz.fin>.wbar,.wiz.fin>.wq,.wiz.fin>.wh,.wiz.fin>.wopts,.wiz.fin>.wnav,.wiz.fin>.wstep,.wiz.fin>.woth{display:none}
+.opt.oth{grid-column:1/-1;border-style:dashed}
+.opt.oth[aria-pressed="true"]{border-style:solid}
+.woth{margin-top:10px;display:grid;gap:6px}.woth[hidden]{display:none}.woth label{font-size:14px;color:var(--soft)}
+.woth input{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--acc);padding:8px 2px;outline:none}
+.woth input::placeholder{color:var(--soft);opacity:.7}
+.wecho{margin:0 0 12px;color:var(--soft);font-size:15.5px}.wecho q{color:var(--ink);font-style:italic}
+.wverbs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.wverbs span{font:300 22px Newsreader,serif;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--soft);transition:all .6s}
+.wverbs span.lit{color:var(--bg);background:var(--acc);border-color:var(--acc);box-shadow:0 0 28px color-mix(in srgb,var(--acc) 55%,transparent)}
+.wpiste{font:300 clamp(20px,2vw,26px)/1.35 Newsreader,serif;margin:0 0 12px}
+@media(max-width:600px){.doors,.wopts{grid-template-columns:minmax(0,1fr)}.wiz{padding:18px}.door .dk{font-size:23px}}
+
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
 footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
 /* cursor */
@@ -215,6 +262,7 @@ footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 2
 @keyframes spin{to{transform:rotate(360deg)}}
 #fc{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;mix-blend-mode:screen}
 @media(pointer:fine){.cur,#fc{display:block}html.sm{scroll-behavior:auto}}
+.cur{opacity:0;transition:opacity .3s}html.mo .cur{opacity:1}html.tt .cur{display:none!important}
 /* reveals */
 .anim .rv{opacity:0;transform:translateY(32px);transition:opacity 1.1s cubic-bezier(.2,.8,.1,1),transform 1.1s cubic-bezier(.2,.8,.1,1);transition-delay:var(--d,0s)}
 .anim .rv.in{opacity:1;transform:none}
@@ -228,6 +276,14 @@ footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 2
 .tw .ok{color:var(--acc);opacity:0;transition:opacity .3s}.tw .ok.on{opacity:1}
 .tw .car{display:inline-block;width:.55em;height:1.05em;background:var(--acc);vertical-align:-.18em;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
+@media(max-width:760px){.dtop .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;width:100%;margin:0 -18px;padding:0 18px;width:calc(100% + 36px)}.dtop .tabs::-webkit-scrollbar{display:none}.dtop .tabs button{flex:none}.dbody{touch-action:pan-y}}
+/* tactile : pas de flux de papiers ni de traînée, fond plein sous les exemples pour une lecture nette */
+html.touch #cv,html.touch #fc,html.touch .cur{display:none!important}
+html.touch .demo,html.touch .cases{background:#0b1430}
+html.touch #bp{opacity:.08}
+/* cell : un petit éclat doré au toucher */
+.tch{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;z-index:60;border:1.5px solid var(--acc);box-shadow:0 0 18px var(--acc);animation:tch .7s ease-out forwards}
+@keyframes tch{from{transform:scale(.4);opacity:.9}to{transform:scale(5);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cur,#fc{display:none!important}}
 /* la démarche en carte de processus horizontale (grand écran seulement) */
 .pm{display:none}
@@ -275,6 +331,17 @@ html.hz #steps{display:none}
 .pm-ticks{display:flex;justify-content:space-between;margin-top:10px}
 .pm-ticks button{font:13px "Inter Tight",sans-serif;color:var(--soft);background:none;border:0;padding:4px 0;cursor:pointer;transition:color .3s}
 .pm-ticks button.on{color:var(--ink)}.pm-ticks button:hover{color:var(--acc)}
+/* lecture allégée : le détail s'ouvre sur demande */
+.lg{display:none}.lg.xp{display:inline}
+div.lg.xp,p.lg.xp{display:block}div.abm.xp{display:flex;flex-direction:column;gap:18px}
+ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin-top:0}
+.xpb{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--acc);font:500 14px "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,border-color .3s}
+.xpb:hover,.xpb:focus-visible{background:var(--panel);border-color:var(--acc)}
+.xpb b{font-weight:400;font-size:18px;line-height:1;transition:transform .35s}
+.xpb[aria-expanded="true"] b{transform:rotate(45deg)}
+.xpb.sm{margin-top:12px;padding:6px 13px;font-size:13px;gap:8px}.xpb.sm b{font-size:15px}
+.st .lg.xp{margin-top:12px}.pn .lg.xp{margin-top:10px}
+.kitb{margin-top:40px}.kit.xp{margin-top:18px}
 </style>
 </head>
 <body>
@@ -290,19 +357,22 @@ html.hz #steps{display:none}
 <nav class="pad"><div class="in max">
   <a class="logo" href="#top" aria-label="ShamS Automatisation, retour en haut"><img src="img/logo-shams.svg" alt="ShamS Automatisation" width="132" height="40"></a>
   <ul>
-    <li><a href="#avant-apres">Avant, après</a></li>
+    <li><a href="#avant-apres">Exemples</a></li>
     <li><a href="#demarche">Démarche</a></li>
     <li><a href="#forfaits">Forfaits</a></li>
     <li><a href="#experience">Expérience</a></li>
+    <li><a href="#apropos">À propos</a></li>
   </ul>
   <a class="link mag" href="#contact">Parlons-en <b>→</b></a>
-</div></nav>
+</div>
+<div class="jump max" id="jump" aria-label="Aller à une section"><a href="#avant-apres">Exemples</a><a href="#demarche">Démarche</a><a href="#forfaits">Forfaits</a><a href="#demarrage">Vous démarrez?</a><a href="#experience">Expérience</a><a href="#apropos">À propos</a><a href="#contact">Premier pas</a></div>
+</nav>
 
 <header class="hero pad" id="top"><div class="max" style="display:contents">
-  <div class="meta max" style="width:100%"><span>Optimisation et automatisation pour PME</span><span>Gaspésie et Bas-Saint-Laurent · <span id="clock"></span></span></div>
-  <h1 class="max" style="width:100%"><span class="ln"><span>La lumière</span></span><span class="ln"><span>sur vos <em>processus</em>.</span></span></h1>
+  <div class="meta max" style="width:100%"><span>Optimisation et automatisation pour PME</span><span>Partout au Québec · <span id="clock"></span></span></div>
+  <h1 class="max slg" style="width:100%"><span class="ln"><span>On automatise l'ennuyant.</span></span><span class="ln"><span>Vous gardez l'<em>important</em>.</span></span></h1>
   <div class="base max" style="width:100%">
-    <div><p class="tw" aria-hidden="true"><b>›</b> <span id="twt"></span><span class="car"></span> <span class="ok" id="twok">✓</span></p><p class="lead">J'éclaire ce qui se passe vraiment dans vos processus, je repère les tâches répétitives et administratives, puis je les automatise dans les outils que vous avez déjà. Si ces outils offrent de l'IA, je la mets au travail là où elle aide vraiment. Ensuite, ça roule tout seul, et vous avez l'esprit tranquille.</p></div>
+    <div><p class="tw" aria-hidden="true"><b>›</b> <span id="twt"></span><span class="car"></span> <span class="ok" id="twok">✓</span></p><p class="lead">J'automatise les tâches répétitives dans les outils que vous avez déjà. Votre équipe reprend son temps pour ce qui compte : vos clients et vos projets.</p></div>
     <div><a class="link mag" href="#contact">Demander un diagnostic <b>→</b></a></div>
     <div class="ctr"><div class="n" id="hrs">0,0 h</div><p id="hu">récupérées pendant votre visite. Faites défiler pour mettre de l'ordre.</p></div>
   </div>
@@ -310,7 +380,7 @@ html.hz #steps{display:none}
 
 <main class="pad">
 <section class="sec max" id="avant-apres">
-  <p class="lab"><span></span>Avant, après</p>
+  <p class="lab"><span></span>Exemples concrets</p>
   <div>
     <h2>Vous ne manquez pas d'outils. Vous manquez de <em>bras</em>.</h2>
     <div class="verbs">
@@ -319,7 +389,7 @@ html.hz #steps{display:none}
       <div class="verb"><div class="serif">Compiler</div><p>Le rapport de la semaine, le suivi des commandes, les documents d'exportation, à la main.</p></div>
       <div class="verb"><div class="serif">Chercher</div><p>La bonne version du devis, la photo du chantier, la pièce jointe enfouie dans une boîte de courriel.</p></div>
     </div>
-    <p class="intro">En région, chaque employé compte. Ces quatre verbes, je les retire de leur semaine. Ce qui reste humain, c'est là où votre équipe apporte vraiment quelque chose.</p>
+    <p class="intro">Ces quatre verbes, je les retire de la semaine de votre équipe.</p>
     <div class="demo" id="demo">
       <div class="dtop">
         <div class="tabs" role="tablist" id="tabs"></div>
@@ -337,14 +407,14 @@ html.hz #steps{display:none}
 <section class="sec max" id="demarche">
   <p class="lab"><span></span>La démarche</p>
   <div>
-    <h2>Comprendre avant d'automatiser.</h2>
-    <p class="intro">Automatiser un mauvais processus, c'est faire plus vite une chose inutile. Je regarde donc d'abord comment le travail se fait vraiment, et je pense à votre équipe à chaque étape.</p>
+    <h2>De l'analyse à l'<em>autonomie</em>.</h2>
+    <p class="intro">Cinq étapes, du premier regard jusqu'à votre équipe autonome.</p>
     <ol class="steps" id="steps"><i class="fill" id="fill"></i>
-      <li class="st"><h3><span>1</span>Analyser la situation</h3><p>J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.<small>En visio par défaut, sur place au besoin</small></p></li>
-      <li class="st"><h3><span>2</span>Identifier les gains</h3><p>Je chiffre les heures perdues et je simplifie avant d'automatiser.<small>Optimisation de processus</small></p></li>
-      <li class="st"><h3><span>3</span>Automatiser</h3><p>Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.<small>Dans vos outils actuels</small></p></li>
-      <li class="st"><h3><span>4</span>Intégrer l'IA</h3><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.<small>Quand vos outils le permettent</small></p></li>
-      <li class="st"><h3><span>5</span>Accompagner le changement</h3><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.<small>Gestion du changement · Aucune dépendance envers moi</small></p></li>
+      <li class="st"><h3><span>1</span>Analyser la situation</h3><button type="button" class="xpb sm" data-t="d1" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><p class="lg" id="d1">J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.<small>En visio par défaut, sur place au besoin</small></p></li>
+      <li class="st"><h3><span>2</span>Identifier les gains</h3><button type="button" class="xpb sm" data-t="d2" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><p class="lg" id="d2">Je chiffre les heures perdues et je simplifie avant d'automatiser.<small>Optimisation de processus</small></p></li>
+      <li class="st"><h3><span>3</span>Automatiser</h3><button type="button" class="xpb sm" data-t="d3" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><p class="lg" id="d3">Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.<small>Dans vos outils actuels</small></p></li>
+      <li class="st"><h3><span>4</span>Intégrer l'IA</h3><button type="button" class="xpb sm" data-t="d4" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><p class="lg" id="d4">Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.<small>Quand vos outils le permettent</small></p></li>
+      <li class="st"><h3><span>5</span>Accompagner le changement</h3><button type="button" class="xpb sm" data-t="d5" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><p class="lg" id="d5">J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.<small>Gestion du changement · Aucune dépendance envers moi</small></p></li>
     </ol>
   </div>
   <div class="pm" id="pm" aria-label="La démarche en carte de processus">
@@ -356,12 +426,12 @@ html.hz #steps{display:none}
         <div class="pm-track" id="pmTrack">
           <svg class="pm-wires" id="pmWires" aria-hidden="true"></svg>
           <div class="pn ev" data-x="40" data-l="2" id="pS"><i></i><p>Votre PME aujourd'hui<small>Le travail tel qu'il se fait vraiment</small></p></div>
-          <article class="pn cd" data-x="330" data-l="1" id="p1"><h3><span>1</span>Analyser la situation</h3><p>J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.</p><small>En visio par défaut, sur place au besoin</small></article>
-          <article class="pn cd" data-x="840" data-l="1" id="p2"><h3><span>2</span>Identifier les gains</h3><p>Je chiffre les heures perdues et je simplifie avant d'automatiser.</p><small>Optimisation de processus</small></article>
-          <article class="pn cd" data-x="1300" data-l="1" id="p3"><h3><span>3</span>Automatiser</h3><p>Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.</p><small>Dans vos outils actuels</small></article>
+          <article class="pn cd" data-x="330" data-l="1" id="p1"><h3><span>1</span>Analyser la situation</h3><button type="button" class="xpb sm" data-t="pd1" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><div class="lg" id="pd1"><p>J'observe le travail réel : qui fait quoi, avec quels outils, où ça bloque. Je pars de la vue d'ensemble de la direction, je rencontre les personnes concernées, une à une ou en atelier selon le cas, puis je valide le portrait avec elle.</p><small>En visio par défaut, sur place au besoin</small></div></article>
+          <article class="pn cd" data-x="840" data-l="1" id="p2"><h3><span>2</span>Identifier les gains</h3><button type="button" class="xpb sm" data-t="pd2" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><div class="lg" id="pd2"><p>Je chiffre les heures perdues et je simplifie avant d'automatiser.</p><small>Optimisation de processus</small></div></article>
+          <article class="pn cd" data-x="1300" data-l="1" id="p3"><h3><span>3</span>Automatiser</h3><button type="button" class="xpb sm" data-t="pd3" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><div class="lg" id="pd3"><p>Les tâches qui reviennent roulent seules dans Microsoft 365, Google Workspace ou vos autres outils. L'analyse vient de moi; l'IA m'aide à trouver la solution et à préparer les guides.</p><small>Dans vos outils actuels</small></div></article>
           <div class="pn gw" data-x="1800" data-l="1" id="pG"><i></i><p>Vos outils offrent de l'IA?</p></div>
-          <article class="pn cd" data-x="2010" data-l="1" id="p4"><h3><span>4</span>Intégrer l'IA</h3><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.</p><small>Quand vos outils le permettent</small></article>
-          <article class="pn cd" data-x="2500" data-l="2" id="p5"><h3><span>5</span>Accompagner le changement</h3><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.</p><small>Gestion du changement</small></article>
+          <article class="pn cd" data-x="2010" data-l="1" id="p4"><h3><span>4</span>Intégrer l'IA</h3><button type="button" class="xpb sm" data-t="pd4" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><div class="lg" id="pd4"><p>Si vos outils en offrent, comme Copilot ou Gemini : lire un courriel ou une facture, extraire les données, préparer un résumé.</p><small>Quand vos outils le permettent</small></div></article>
+          <article class="pn cd" data-x="2500" data-l="2" id="p5"><h3><span>5</span>Accompagner le changement</h3><button type="button" class="xpb sm" data-t="pd5" aria-expanded="false"><span>Voir le détail</span><b>+</b></button><div class="lg" id="pd5"><p>J'implique et je forme l'équipe, puis on compare les heures avant et après. Tout est documenté.</p><small>Gestion du changement</small></div></article>
           <div class="pn ev end" data-x="3000" data-l="2" id="pE"><i></i><p>Votre équipe, autonome<small>Aucune dépendance envers moi</small></p></div>
         </div>
       </div>
@@ -385,7 +455,7 @@ html.hz #steps{display:none}
     <h2>Trois marches, à prix fixe.</h2>
     <p class="intro">Vous connaissez le prix avant que je commence, et vous montez une marche à la fois.</p>
     <div class="offers">
-      <details open><summary><div><span class="when">Pour commencer</span><h3>Diagnostic « Heures perdues »</h3></div><span class="price">950 $</span><span class="pm">+</span></summary>
+      <details><summary><div><span class="when">Pour commencer</span><h3>Diagnostic « Heures perdues »</h3></div><span class="price">950 $</span><span class="pm">+</span></summary>
         <div class="ob"><ul><li>Une rencontre de départ avec le propriétaire ou le directeur, pour la vue d'ensemble</li><li>2 ou 3 rencontres ciblées avec les personnes concernées, une à une ou en atelier selon le cas, pour comprendre la situation actuelle</li><li>Une rencontre de validation avec le directeur</li><li>Des rencontres d'environ 1 h à 1 h 30, en visio par défaut</li><li>La carte de 3 à 5 processus administratifs</li><li>Les heures perdues estimées par semaine</li><li>Les 3 automatisations à faire en premier, avec coût et gain</li></ul><p>Si une rencontre sur place est nécessaire, les déplacements sont facturés en plus. Les 950 $ sont crédités en entier sur le forfait Automatisation clé en main, si vous le signez dans les 60 jours.</p></div></details>
       <details><summary><div><span class="when">Ensuite</span><h3>Automatisation clé en main</h3></div><span class="price">2 500 à 6 000 $</span><span class="pm">+</span></summary>
         <div class="ob"><ul><li>Un processus automatisé de bout en bout dans vos outils</li><li>Testé avec l'équipe et documenté</li><li>Formation incluse</li><li>30 jours de soutien</li></ul><p>Prix fixe annoncé avant de commencer, selon la complexité.</p></div></details>
@@ -399,7 +469,7 @@ html.hz #steps{display:none}
   <p class="lab"><span></span>Vous démarrez?</p>
   <div>
     <h2>Partir du bon pied, <em>dès le premier jour</em>.</h2>
-    <p class="intro">Vous lancez votre entreprise, ou vous travaillez encore avec un Gmail gratuit, un tableur et des textos? Je vous monte un bureau complet et fiable dès le départ, pour ne pas avoir à tout réparer plus tard.</p>
+    <p class="intro">Vous lancez votre entreprise, ou vous roulez encore avec un Gmail gratuit et un tableur? Je vous monte un bureau complet dès le départ.</p>
     <div class="feat">
       <div>
         <p class="k">Bureau clé en main</p>
@@ -408,13 +478,14 @@ html.hz #steps{display:none}
         <p><b style="font-weight:500;color:var(--ink)">Prix de lancement : 1 000 $</b>, pour les premiers clients. Ce qui dépasse le contenu inclus est convenu avec vous avant de commencer et facturé en plus.</p>
         <p style="margin-top:22px"><a class="link mag" href="#contact">Parlons de votre démarrage <b>→</b></a></p>
       </div>
-      <ol>
+      <div class="incw"><button type="button" class="xpb" data-t="incl" aria-expanded="false"><span>Voir les 5 éléments inclus</span><b>+</b></button>
+      <ol id="incl" class="lg">
         <li><div><b>Courriel à votre nom</b><span>Votre adresse professionnelle, votre agenda et un Drive bien classé.</span></div></li>
         <li><div><b>Un tableau de suivi</b><span>Vos clients, vos soumissions et vos factures à relancer, au même endroit.</span></div></li>
         <li><div><b>Trois automatisations de départ</b><span>Par exemple, une demande reçue sur votre site crée la fiche client et envoie l'accusé de réception.</span></div></li>
         <li><div><b>L'IA prête à servir</b><span>Préparée avec vos gabarits de soumission et vos réponses types.</span></div></li>
         <li><div><b>Formation et guide</b><span>Vous savez vous en servir dès la première semaine.</span></div></li>
-      </ol>
+      </ol></div>
     </div>
   </div>
 </section>
@@ -435,7 +506,8 @@ html.hz #steps{display:none}
       </div>
       <p class="dnote" id="cnote"></p>
     </div>
-    <p class="kit"><b>Mes outils :</b> analyse de processus, gestion de projet et du changement, SharePoint, Power Automate, Teams, Outlook et assistants IA. Chez vous, je pars de votre environnement, Microsoft, Google ou autre. <b>Ce que je ne fais pas, et c'est voulu :</b> pas d'applications sur mesure, pas de refonte de votre logiciel de gestion, pas de nouvelle licence quand vos outils actuels suffisent. Si vous en avez besoin, je vous réfère à la bonne personne.</p>
+    <button type="button" class="xpb kitb" data-t="kit" aria-expanded="false"><span>Mes outils et ce que je ne fais pas</span><b>+</b></button>
+    <p class="kit lg" id="kit"><b>Mes outils :</b> analyse de processus, gestion de projet et du changement, SharePoint, Power Automate, Teams, Outlook et assistants IA. Chez vous, je pars de votre environnement, Microsoft, Google ou autre. <b>Ce que je ne fais pas, et c'est voulu :</b> pas d'applications sur mesure, pas de refonte de votre logiciel de gestion, pas de nouvelle licence quand vos outils actuels suffisent. Si vous en avez besoin, je vous réfère à la bonne personne.</p>
   </div>
 </section>
 
@@ -445,33 +517,60 @@ html.hz #steps{display:none}
     <figure class="ph"><img src="img/martin.png" alt="Portrait de Martin, fondateur de ShamS Automatisation" width="800" height="800" loading="lazy"></figure>
     <div class="txt">
       <h2>Je m'appelle Martin.</h2>
-      <p>J'aime ce qui est complexe, et c'est souvent là que je vois le plus clair. Mon travail consiste à comprendre comment une organisation fonctionne vraiment, à trouver ce qui ralentit les gens et à le régler. Ma capacité d'analyse s'est construite au fil de mes années en entreprise, dans des organisations où tout est relié, et elle me permet de faire des liens qu'on ne voit pas toujours au premier coup d'œil. Aujourd'hui, je me sers aussi de l'IA comme d'un collègue de plus.</p>
+      <p>J'aime ce qui est complexe, et c'est souvent là que je vois le plus clair. Mon travail consiste à comprendre comment une organisation fonctionne vraiment, à trouver ce qui ralentit les gens et à le régler.</p>
+      <p>Je ne remets pas un rapport pour disparaître ensuite. Je passe de l'analyse à la mise en place, je pilote le projet, j'accompagne votre équipe dans le changement, puis je vous redonne les clés.</p>
+      <div class="lg abm" id="abm"><p>Ma capacité d'analyse s'est construite au fil de mes années en entreprise, dans des organisations où tout est relié, et elle me permet de faire des liens qu'on ne voit pas toujours au premier coup d'œil. Aujourd'hui, je me sers aussi de l'IA comme d'un collègue de plus.</p>
       <p>Shams veut dire « soleil » en arabe. C'est aussi le nom de Shams de Tabriz, le derviche du 13e siècle qui a guidé le poète Rumi. Les deux S du nom se répondent en miroir, comme les deux moitiés d'un soleil. C'est ce que je fais avec vos processus : les mettre en pleine lumière, pour qu'ils roulent ensuite tout seuls.</p>
-      <p>Avec <span class="firm">ShamS Automatisation</span>, j'apporte cette façon de faire aux PME de la région : une analyse franche, des automatisations qui restent dans vos outils, et une équipe formée pour continuer sans moi.</p>
+      <p>Avec <span class="firm">ShamS Automatisation</span>, j'apporte cette façon de faire aux PME du Québec : une analyse franche, des automatisations qui restent dans vos outils, et une équipe formée pour continuer sans moi.</p></div>
+      <button type="button" class="xpb" data-t="abm" aria-expanded="false"><span>Lire la suite</span><b>+</b></button>
     </div>
   </div>
 </section>
 
 <section class="sec max" id="contact">
-  <p class="lab"><span></span>Contact</p>
+  <p class="lab"><span></span>Premier pas</p>
   <div>
     <h2>Quelle tâche vous prend le plus de <em>temps</em>?</h2>
-    <p class="intro">Décrivez-la en deux lignes. Je vous réponds avec une première idée et, si ça vaut la peine, on prévoit un appel de 20 minutes.</p>
-    <form id="f" novalidate>
-      <label>Votre nom<input type="text" id="fn" autocomplete="name"></label>
-      <label>Entreprise<input type="text" id="fe" autocomplete="organization"></label>
-      <label>Courriel<input type="email" id="fm" autocomplete="email"></label>
-      <label>Téléphone<input type="tel" id="ft" autocomplete="tel"></label>
-      <label class="full">La tâche qui vous prend le plus de temps<textarea id="fx"></textarea></label>
-      <div class="full"><button class="link mag" type="submit">Envoyer <b>→</b></button></div>
+    <p class="intro">Deux façons de commencer : vous nommez la tâche qui vous ralentit, ou je vous guide avec quelques questions à cocher.</p>
+    <div class="doors" role="group" aria-label="Choisir comment commencer">
+      <button type="button" class="door" data-p="a" aria-pressed="false"><span class="dk">Je sais ce qui me ralentit</span><span class="ds">Décrivez la tâche en deux lignes.</span><b>→</b></button>
+      <button type="button" class="door" data-p="b" aria-pressed="false"><span class="dk">Aidez-moi à trouver</span><span class="ds">Cinq questions à cocher, une première piste à la fin.</span><b>→</b></button>
+    </div>
+    <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="adresse" novalidate data-path="">
+      <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir<input name="adresse" tabindex="-1" autocomplete="off"></label></p>
+      <input type="hidden" name="parcours" id="fpath"><input type="hidden" name="reponses" id="fans">
+      <label class="full pa">La tâche qui vous prend le plus de temps<textarea id="fx" name="tache"></textarea></label>
+      <div class="full pb wiz" id="wiz">
+        <div class="wbar"><i id="wfill"></i></div>
+        <p class="wstep" id="wstep"></p>
+        <h3 class="wq" id="wq"></h3>
+        <p class="wh" id="wh"></p>
+        <div class="wopts" id="wopts"></div>
+        <div class="woth" id="woth" hidden><label for="wothi">Dites-le en vos mots</label><input id="wothi" type="text" maxlength="200" autocomplete="off" placeholder="Par exemple : on recopie les bons de commande reçus par texto"></div>
+        <div class="wnav"><button type="button" class="wback" id="wback">← Retour</button><button type="button" class="link" id="wnext">Suivant <b>→</b></button></div>
+        <div class="wres" id="wres" hidden>
+          <p class="wstep">Votre point de départ</p>
+          <div class="wverbs" id="wverbs"></div>
+          <p class="wpiste" id="wpiste"></p>
+          <p class="wecho" id="wecho" hidden></p>
+          <p class="wh">Laissez vos coordonnées : je vous réponds avec une idée concrète pour votre situation.</p>
+          <button type="button" class="wback" id="wredo">← Refaire les questions</button>
+        </div>
+      </div>
+      <label class="ct">Votre nom<input type="text" id="fn" name="nom" autocomplete="name"></label>
+      <label class="ct">Entreprise<input type="text" id="fe" name="entreprise" autocomplete="organization"></label>
+      <label class="ct">Courriel<input type="email" id="fm" name="courriel" autocomplete="email"></label>
+      <label class="ct">Téléphone<input type="tel" id="ft" name="telephone" autocomplete="tel"></label>
+      <div class="full ct"><button class="link mag" type="submit">Envoyer <b>→</b></button></div>
       <p id="msg"></p>
     </form>
-    <div class="coords"><p><span>Courriel</span><a href="mailto:martin@shamsautomatisation.ca">martin@shamsautomatisation.ca</a></p><p><span>Téléphone</span><a href="tel:+15815255910">581-525-5910</a></p><p><span>Territoire</span>Gaspésie, Les Basques et environs</p></div>
+    <p class="cdir">Ou écrivez-moi directement</p>
+    <div class="coords"><p><span>Courriel</span><a href="mailto:martin@shamsautomatisation.ca">martin@shamsautomatisation.ca</a></p><p><span>Téléphone</span><a href="tel:+15815255910">581-525-5910</a></p><p><span>Territoire</span>Partout au Québec en visio. Sur place dans l'Est du Québec.</p></div>
   </div>
 </section>
 </main>
 
-<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · Là où ça s'éclaire.</span><span><a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
+<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · On automatise l'ennuyant. Vous gardez l'important.</span><span><a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
 
 <canvas id="fc" aria-hidden="true"></canvas><div class="cur" id="cur"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span></div>
 
@@ -481,7 +580,10 @@ const FIRM='ShamS Automatisation';
 const g=id=>document.getElementById(id),root=document.documentElement;
 for(const e of document.querySelectorAll('.firm'))e.textContent=FIRM;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine=matchMedia('(pointer: fine)').matches;
+/* cell et tablette tactile : certains Android se disent « pointer fine ». On les reconnaît au toucher pour alléger les animations. */
+const touchDev=(navigator.maxTouchPoints>0&&innerWidth<1000)||matchMedia('(hover: none)').matches;
+if(touchDev)root.classList.add('touch');
+const fine=matchMedia('(pointer: fine)').matches&&!touchDev;
 
 /* clock */
 const tf=new Intl.DateTimeFormat('fr-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit'});
@@ -493,7 +595,7 @@ let acc=[227,173,79];const bgc=[79,139,255];
 /* blueprint layer: slow parallax tied to scroll */
 const bps=g('bpsvg');
 function bpMove(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);bps.style.transform=`translate3d(0,${-(scrollY/max)*innerHeight*.3}px,0)`}
-addEventListener('scroll',bpMove,{passive:true});addEventListener('resize',bpMove);bpMove();
+if(!touchDev){addEventListener('scroll',bpMove,{passive:true});addEventListener('resize',bpMove);bpMove()}
 
 /* canvas: grey documents in disorder become blue streams as you scroll */
 const cv=g('cv'),cx=cv.getContext('2d');
@@ -534,9 +636,15 @@ function frame(now){
   g('hu').textContent=m>=1?'récupérées pendant votre visite. Le désordre est devenu un flux.':'récupérées pendant votre visite. Faites défiler pour mettre de l’ordre.';
   if(!still)requestAnimationFrame(frame);
 }
-size();addEventListener('resize',size);
+if(touchDev){cv.style.display='none';
+  /* sur cell, sans les papiers : le compteur d'heures avance quand même avec le défilement, en version légère */
+  let tl=performance.now();setInterval(()=>{if(document.hidden){tl=performance.now();return}const now=performance.now(),dt=Math.min(400,now-tl);tl=now;
+    const m=Math.min(1,Math.max(0,scrollY/(innerHeight*1.4))),e=ease(m);hrs+=dt/1000*.3*e;
+    g('hrs').textContent=hrs.toFixed(1).replace('.',',')+' h';
+    g('hu').textContent=m>=1?'récupérées pendant votre visite. Le désordre est devenu un flux.':'récupérées pendant votre visite. Faites défiler pour mettre de l’ordre.'},200)}
+else{size();addEventListener('resize',size);
 if(still){addEventListener('scroll',()=>frame(performance.now()),{passive:true});frame(16)}
-else{requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{last=performance.now()})}
+else{requestAnimationFrame(frame);document.addEventListener('visibilitychange',()=>{last=performance.now()})}}
 
 /* la démarche en carte de processus : défilement vers la droite, liens qui se tracent, cartes qui suivent la souris */
 (()=>{
@@ -605,7 +713,9 @@ else{requestAnimationFrame(frame);document.addEventListener('visibilitychange',(
 
 /* fluid cursor + magnetic links (desktop only) */
 const cur=g('cur');
-addEventListener('pointermove',ev=>{mx=ev.clientX;my=ev.clientY;if(fine)cur.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
+/* le soleil-curseur seulement avec une vraie souris : certains cellulaires se disent « pointer fine » et le laissaient figé en haut à gauche */
+const pk=ev=>root.classList.add(ev.pointerType==='mouse'?'mo':'tt');addEventListener('pointerdown',pk,{passive:true});
+addEventListener('pointermove',ev=>{pk(ev);mx=ev.clientX;my=ev.clientY;if(fine)cur.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
 document.addEventListener('pointerleave',()=>{mx=my=-999});
 if(fine&&!still){
   const fc=g('fc'),fx=fc.getContext('2d'),N=26,T=Array.from({length:N},()=>({x:-999,y:-999}));let FD=1,idle=0;
@@ -650,7 +760,7 @@ if('IntersectionObserver' in window&&!still){
         c.replaceWith(f)}
       else if(c.nodeType===1)walk(c)}};walk(el);el.classList.add('split')};
   document.querySelectorAll('main h2').forEach(split);
-  const groups=[['.intro'],['.verb'],['.demo'],['.st'],['.sentence','.fine'],['details'],['.feat'],['.cases','.kit'],['.ph','.ab .txt p'],['form label','form .full','.coords']];
+  const groups=[['.intro'],['.verb'],['.demo'],['.st'],['.sentence','.fine'],['details'],['.feat'],['.cases','.kit'],['.ph','.ab .txt p'],['.door'],['form label','form .full','.coords']];
   for(const sel of groups){document.querySelectorAll(sel.join(',')).forEach((el,k,all)=>{el.classList.add('rv');
     const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(Math.min(5,sib.indexOf(el))*.08)+'s')})}
   const ro=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');ro.unobserve(en.target)}},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
@@ -734,6 +844,8 @@ const steps=[...document.querySelectorAll('.st')],fill=g('fill'),sl=g('steps');
 function prog(){const b=sl.getBoundingClientRect(),c=innerHeight*.55;const f=Math.min(1,Math.max(0,(c-b.top)/b.height));fill.style.height=(f*(b.height-20))+'px';
   for(const s of steps){const r=s.getBoundingClientRect();s.classList.toggle('on',r.top<c)}}
 addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+/* cell : un petit éclat doré là où le doigt touche */
+if(!still)addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;const d=document.createElement('i');d.className='tch';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),720)},{passive:true});
 
 /* before / after */
 const EX=[
@@ -777,8 +889,98 @@ function calc(){const y=num('p',4)*num('h',5)*48*num('a',40)/100;g('r1').textCon
 for(const id of ['p','h','a','t'])g(id).addEventListener('input',calc);
 calc();
 
-g('f').addEventListener('submit',ev=>{ev.preventDefault();g('msg').textContent='Le formulaire n’est pas encore actif : écrivez-moi à martin@shamsautomatisation.ca.'});
+/* formulaire à deux portes */
+(()=>{const f=g('f'),doors=[...document.querySelectorAll('.door')],dw=document.querySelector('.doors');
+const VERBS=['Ressaisir','Relancer','Compiler','Chercher'];
+const Q=[
+ {q:'Où part le temps de votre équipe?',h:'Cochez tout ce qui s’applique.',multi:1,other:1,o:[['Ressaisir','Les mêmes infos tapées à plusieurs endroits'],['Relancer','Clients, fournisseurs, employés'],['Compiler','Rapports et suivis faits à la main'],['Chercher','Documents, versions, pièces jointes']]},
+ {q:'Avec quels outils travaillez-vous?',h:'Cochez tout ce qui s’applique.',multi:1,other:1,o:[['Microsoft 365','Outlook, Excel, Teams, SharePoint'],['Google Workspace','Gmail, Sheets, Drive'],['Un logiciel de gestion','Comptabilité, ERP, logiciel de métier'],['Surtout papier et tableurs','Des fichiers ici et là']]},
+ {q:'Combien de personnes au bureau?',h:'Une seule réponse.',o:[['1 à 3'],['4 à 10'],['11 à 25'],['Plus de 25']]},
+ {q:'Qu’est-ce qui vous agace le plus?',h:'Une seule réponse.',other:1,o:[['Les erreurs de saisie'],['Les retards et les oublis'],['Le temps perdu à chercher'],['Le manque de vue d’ensemble']]},
+ {q:'Pour quand?',h:'Une seule réponse.',o:[['Le plus tôt possible'],['D’ici quelques mois'],['Je m’informe pour l’instant']]}];
+const A=Q.map(()=>[]),O=Q.map(()=>'');let i=0;const OT='Autre chose';
+const PISTE={Ressaisir:'Une seule saisie, puis l’information se rend toute seule au tableur, au logiciel comptable et au bon de livraison',
+ Relancer:'Des relances qui partent toutes seules au bon moment, et vous êtes avisé seulement quand quelqu’un répond',
+ Compiler:'Un rapport de la semaine qui se monte tout seul à partir de vos données',
+ Chercher:'Un classement automatique, pour que la bonne version se trouve tout de suite'};
+function pick(p){f.dataset.path=p;g('fpath').value=p==='a'?'Je sais ce qui me ralentit':'Aidez-moi à trouver';
+ doors.forEach(d=>d.setAttribute('aria-pressed',d.dataset.p===p?'true':'false'));dw.classList.add('picked');
+ if(p==='b'&&!f.classList.contains('done'))show();
+ setTimeout(()=>{const t=p==='a'?g('fx'):g('wiz');t.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});if(p==='a')g('fx').focus({preventScroll:true})},60)}
+doors.forEach(d=>d.addEventListener('click',()=>pick(d.dataset.p)));
+function show(){const w=g('wiz');w.classList.remove('fin');g('wres').hidden=true;const s=Q[i];
+ g('wfill').style.width=((i)/Q.length*100)+'%';g('wstep').textContent='Question '+(i+1)+' sur '+Q.length;g('wq').textContent=s.q;g('wh').textContent=s.h;
+ const box=g('wopts');box.innerHTML='';const wo=g('woth'),wi=g('wothi');
+ const opts=s.other?[...s.o,[OT,'Votre situation est un peu différente']]:s.o;
+ function sync(){[...box.children].forEach(c=>c.setAttribute('aria-pressed',A[i].includes(c.dataset.v)?'true':'false'));wo.hidden=!A[i].includes(OT)}
+ opts.forEach(([t,sm])=>{const b=document.createElement('button');b.type='button';b.className='opt'+(t===OT?' oth':'');b.dataset.v=t;
+  b.innerHTML=t+(sm?'<small>'+sm+'</small>':'');
+  b.addEventListener('click',()=>{if(s.multi){const k=A[i].indexOf(t);k<0?A[i].push(t):A[i].splice(k,1)}else{A[i]=[t]}
+   sync();upd();
+   if(t===OT&&A[i].includes(OT))setTimeout(()=>wi.focus(),60);
+   else if(!s.multi)setTimeout(next,320)});box.appendChild(b)});
+ wi.value=O[i];sync();
+ g('wback').disabled=i===0;upd()}
+g('wothi').addEventListener('input',e=>{O[i]=e.target.value;upd()});
+g('wothi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next()}});
+function upd(){const onlyO=A[i].length===1&&A[i][0]===OT&&!O[i].trim();g('wnext').disabled=!A[i].length||onlyO;g('wnext').firstChild.textContent=i===Q.length-1?'Voir ma piste ':'Suivant '}
+function next(){if(g('wnext').disabled)return;if(i<Q.length-1){i++;show()}else fin()}
+g('wnext').addEventListener('click',next);g('wback').addEventListener('click',()=>{if(i>0){i--;show()}});
+function fin(){const sc={Ressaisir:0,Relancer:0,Compiler:0,Chercher:0};A[0].forEach(v=>sc[v]++);
+ const irr={'Les erreurs de saisie':'Ressaisir','Les retards et les oublis':'Relancer','Le temps perdu à chercher':'Chercher','Le manque de vue d’ensemble':'Compiler'}[A[3][0]];if(irr)sc[irr]+=2;
+ const best=VERBS.reduce((a,b)=>sc[b]>sc[a]?b:a,VERBS[0]),top=sc[best]>0?best:'';
+ const tools=A[1];const where=tools.includes('Microsoft 365')?'dans Microsoft 365':tools.includes('Google Workspace')?'dans Google Workspace':'dans les outils que vous avez déjà';
+ g('wverbs').innerHTML=VERBS.map(v=>'<span'+(v===top?' class="lit"':'')+'>'+v+'</span>').join('');
+ g('wpiste').textContent=top?PISTE[top]+', '+where+'.':'Votre situation a ses particularités. On la regarde ensemble au premier appel, et je vous reviens avec une piste concrète, '+where+'.';
+ const said=Q.map((q,k)=>A[k].includes(OT)&&O[k].trim()?O[k].trim():'').filter(Boolean),we=g('wecho');we.hidden=!said.length;we.textContent='';
+ if(said.length){we.append('Ce que vous avez nommé, je le garde en tête : ');said.forEach((t,n)=>{if(n)we.append(' · ');const q=document.createElement('q');q.textContent=t;we.append(q)})}
+ g('wfill').style.width='100%';g('wiz').classList.add('fin');g('wres').hidden=false;f.classList.add('done');
+ g('fans').value=Q.map((s,k)=>s.q+' '+A[k].map(v=>v===OT?'Autre : '+(O[k].trim()||'(rien écrit)'):v).join(', ')).join(' | ')+' | Piste : '+(top||'à voir ensemble');
+ setTimeout(()=>g('fn').focus({preventScroll:true}),400)}
+g('wredo').addEventListener('click',()=>{i=0;f.classList.remove('done');show()});
+f.addEventListener('submit',ev=>{ev.preventDefault();const msg=g('msg'),btn=f.querySelector('button[type=submit]');
+  const mail=g('fm').value.trim(),tel=g('ft').value.trim();
+  if(!mail&&!tel){msg.textContent='Laissez votre courriel ou votre téléphone pour que je puisse vous répondre.';(g('fm')).focus();return}
+  if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg.textContent='Ce courriel semble incomplet.';g('fm').focus();return}
+  btn.disabled=true;msg.textContent='Envoi en cours…';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+   .then(r=>{if(!r.ok)throw 0;f.classList.add('sent');msg.textContent='Merci, c’est bien reçu. Je vous réponds bientôt.';f.reset();g('fpath').value=f.dataset.path==='a'?'Je sais ce qui me ralentit':f.dataset.path==='b'?'Aidez-moi à trouver':''})
+   .catch(()=>{msg.textContent='L’envoi n’a pas fonctionné. Écrivez-moi à martin@shamsautomatisation.ca.'})
+   .finally(()=>{btn.disabled=false})});
+})();
 }
+
+/* la section où l'on se trouve s'allume : en haut sur PC, dans les pastilles sur cell.
+   Calcul direct à chaque défilement : la dernière section dont le haut a passé le tiers de l'écran. */
+(()=>{const j=document.getElementById('jump'),ul=document.querySelector('nav ul'),pl=document.querySelector('nav .link');
+const ids=['avant-apres','demarche','forfaits','demarrage','experience','apropos','contact'];
+const els=ids.map(id=>document.getElementById(id));
+const pcMap={'demarrage':'forfaits'};
+const jl=new Map(j?[...j.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]):[]);
+const pc=new Map(ul?[...ul.querySelectorAll('a')].map(a=>[a.getAttribute('href').slice(1),a]):[]);
+let last=null,tick=false;
+function calc(){tick=false;const line=innerHeight*.33;let id='';
+  els.forEach((el,k)=>{if(el&&el.getBoundingClientRect().top<=line)id=ids[k]});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)id='contact';
+  if(id===last)return;last=id;
+  jl.forEach((a,k)=>a.classList.toggle('on',k===id));
+  const pid=pcMap[id]||id;pc.forEach((a,k)=>a.classList.toggle('on',k===pid));if(pl)pl.classList.toggle('on',id==='contact');
+  if(j){const a=jl.get(id);j.scrollTo({left:a?Math.max(0,a.offsetLeft-j.clientWidth/2+a.offsetWidth/2):0,behavior:'smooth'})}}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(calc)}},{passive:true});addEventListener('resize',calc);calc()})();
+/* cell : glisser le doigt sur un exemple passe au suivant ou au précédent */
+(()=>{function swipe(box,tabs){if(!box||!tabs)return;let x0=0,y0=0,t0=0;
+ box.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now();
+  },{passive:true});
+ box.addEventListener('touchend',e=>{if(e.target.closest('.tabs'))return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+  /* un simple toucher sur l'exemple l'arrête pour lire en paix; défiler la page ne l'arrête plus */
+  if(Math.abs(dx)<10&&Math.abs(dy)<10&&!e.target.closest('button')){if(tabs.classList.contains('auto')){const b=[...tabs.children].find(b=>b.getAttribute('aria-selected')==='true');if(b)b.click()}return}
+  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5||Date.now()-t0>800)return;
+  const bs=[...tabs.children],k=bs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=bs[(k+(dx<0?1:-1)+bs.length)%bs.length];if(n)n.click()},{passive:true});
+ new MutationObserver(()=>{const b=[...tabs.children].find(b=>b.getAttribute('aria-selected')==='true');if(b&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:Math.max(0,b.offsetLeft-tabs.clientWidth/2+b.offsetWidth/2),behavior:'smooth'})}).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-selected']})}
+ swipe(document.getElementById('demo'),document.getElementById('tabs'));swipe(document.getElementById('cases'),document.getElementById('ctabs'))})();
+
+/* lecture allégée : boutons Voir le détail */
+document.querySelectorAll('.xpb').forEach(b=>{b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.t);if(!t)return;const on=t.classList.toggle('xp');document.querySelectorAll('.xpb[data-t="'+b.dataset.t+'"]').forEach(x=>{x.setAttribute('aria-expanded',on);const sp=x.querySelector('span');if(!x.dataset.l)x.dataset.l=sp.textContent;sp.textContent=on?(x.dataset.t==='abm'?'Réduire':'Masquer le détail'):x.dataset.l});if(!on&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:'center'});dispatchEvent(new Event('resize'))})});
 </script>
 </body>
 </html>
