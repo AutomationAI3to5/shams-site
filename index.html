@@ -221,6 +221,10 @@ form textarea{min-height:90px;resize:vertical}
 .doors.picked .door[aria-pressed="false"]{opacity:.55}
 #f[data-path=""] .pa,#f[data-path=""] .pb,#f[data-path=""] .ct,#f[data-path="a"] .pb,#f[data-path="b"] .pa,#f[data-path="b"]:not(.done) .ct{display:none}
 #f[data-path=""] #msg{display:none}
+#f:not([data-path="c"]) .pc,#f[data-path="c"] .pa,#f[data-path="c"] .pb{display:none}
+.door.dc{grid-column:1/-1}
+.dep{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}
+.dep .wq{margin-bottom:14px}.dq+.dq{margin-top:18px}.dq .wh{margin-bottom:10px;color:var(--ink)}
 .wiz{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel)}
 .wbar{height:2px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
 .wbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s cubic-bezier(.2,.8,.1,1)}
@@ -476,7 +480,7 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
         <h3>Un vrai bureau, sans <em>rien à bricoler</em>.</h3>
         <p>Je l'installe sur Google Workspace, une suite simple et abordable pour une petite entreprise. La licence est à votre nom : vous possédez tout, sans dépendre de moi.</p>
         <p><b style="font-weight:500;color:var(--ink)">Prix de lancement : 1 000 $</b>, pour les premiers clients. Ce qui dépasse le contenu inclus est convenu avec vous avant de commencer et facturé en plus.</p>
-        <p style="margin-top:22px"><a class="link mag" href="#contact">Parlons de votre démarrage <b>→</b></a></p>
+        <p style="margin-top:22px"><a class="link mag" href="#contact" data-door="c">Réserver mon Bureau de départ <b>→</b></a></p>
       </div>
       <div class="incw"><button type="button" class="xpb" data-t="incl" aria-expanded="false"><span>Voir les 5 éléments inclus</span><b>+</b></button>
       <ol id="incl" class="lg">
@@ -531,10 +535,11 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
   <p class="lab"><span></span>Premier pas</p>
   <div>
     <h2>Quelle tâche vous prend le plus de <em>temps</em>?</h2>
-    <p class="intro">Deux façons de commencer : vous nommez la tâche qui vous ralentit, ou je vous guide avec quelques questions à cocher.</p>
+    <p class="intro">Vous nommez la tâche qui vous ralentit, ou je vous guide avec quelques questions à cocher. Vous démarrez votre entreprise? Réservez votre Bureau de départ.</p>
     <div class="doors" role="group" aria-label="Choisir comment commencer">
       <button type="button" class="door" data-p="a" aria-pressed="false"><span class="dk">Je sais ce qui me ralentit</span><span class="ds">Décrivez la tâche en deux lignes.</span><b>→</b></button>
       <button type="button" class="door" data-p="b" aria-pressed="false"><span class="dk">Aidez-moi à trouver</span><span class="ds">Cinq questions à cocher, une première piste à la fin.</span><b>→</b></button>
+      <button type="button" class="door dc" data-p="c" aria-pressed="false"><span class="dk">Je démarre</span><span class="ds">Votre Bureau de départ : quatre questions rapides.</span><b>→</b></button>
     </div>
     <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="adresse" novalidate data-path="">
       <input type="hidden" name="form-name" value="contact"><input type="hidden" id="fsub" name="subject" value="Demande reçue sur le site ShamS"><p hidden><label>Ne pas remplir<input name="adresse" tabindex="-1" autocomplete="off"></label></p>
@@ -556,6 +561,14 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
           <p class="wh">Laissez vos coordonnées : je vous réponds avec une idée concrète pour votre situation.</p>
           <button type="button" class="wback" id="wredo">← Refaire les questions</button>
         </div>
+      </div>
+      <div class="full pc dep" id="dep">
+        <p class="wstep">Bureau de départ</p>
+        <h3 class="wq">Parlez-moi de votre démarrage.</h3>
+        <div class="dq" data-k="Démarrage" data-one="1"><p class="wh">Quand voulez-vous être prêt?</p><div class="wopts"><button type="button" class="opt" data-v="Le plus tôt possible">Le plus tôt possible</button><button type="button" class="opt" data-v="D’ici un mois">D’ici un mois</button><button type="button" class="opt" data-v="D’ici quelques mois">D’ici quelques mois</button><button type="button" class="opt" data-v="C’est déjà parti">C’est déjà parti</button></div></div>
+        <div class="dq" data-k="Équipe" data-one="1"><p class="wh">Combien de personnes au départ?</p><div class="wopts"><button type="button" class="opt" data-v="Juste moi">Juste moi</button><button type="button" class="opt" data-v="2 ou 3">2 ou 3</button><button type="button" class="opt" data-v="4 à 10">4 à 10</button><button type="button" class="opt" data-v="Plus de 10">Plus de 10</button></div></div>
+        <div class="dq" data-k="Nom de domaine" data-one="1"><p class="wh">Avez-vous déjà votre nom de domaine (votreentreprise.ca)?</p><div class="wopts"><button type="button" class="opt" data-v="Oui, déjà acheté">Oui, déjà acheté</button><button type="button" class="opt" data-v="Pas encore">Pas encore</button><button type="button" class="opt" data-v="Je ne sais pas trop">Je ne sais pas trop</button></div></div>
+        <div class="dq" data-k="Outils actuels"><p class="wh">Qu’utilisez-vous aujourd’hui? Cochez tout ce qui s’applique.</p><div class="wopts"><button type="button" class="opt" data-v="Gmail personnel">Gmail personnel</button><button type="button" class="opt" data-v="Outlook ou Hotmail">Outlook ou Hotmail</button><button type="button" class="opt" data-v="Un autre courriel">Un autre courriel</button><button type="button" class="opt" data-v="Rien encore">Rien encore</button></div></div>
       </div>
       <label class="ct">Votre nom<input type="text" id="fn" name="nom" autocomplete="name"></label>
       <label class="ct">Entreprise<input type="text" id="fe" name="entreprise" autocomplete="organization"></label>
@@ -903,11 +916,20 @@ const PISTE={Ressaisir:'Une seule saisie, puis l’information se rend toute seu
  Relancer:'Des relances qui partent toutes seules au bon moment, et vous êtes avisé seulement quand quelqu’un répond',
  Compiler:'Un rapport de la semaine qui se monte tout seul à partir de vos données',
  Chercher:'Un classement automatique, pour que la bonne version se trouve tout de suite'};
-function pick(p){f.dataset.path=p;g('fpath').value=p==='a'?'Je sais ce qui me ralentit':'Aidez-moi à trouver';
+const PATHS={a:'Je sais ce qui me ralentit',b:'Aidez-moi à trouver',c:'Je démarre (Bureau de départ)'};
+function pick(p){f.dataset.path=p;g('fpath').value=PATHS[p];
  doors.forEach(d=>d.setAttribute('aria-pressed',d.dataset.p===p?'true':'false'));dw.classList.add('picked');
  if(p==='b'&&!f.classList.contains('done'))show();
- setTimeout(()=>{const t=p==='a'?g('fx'):g('wiz');t.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});if(p==='a')g('fx').focus({preventScroll:true})},60)}
+ setTimeout(()=>{const t=p==='a'?g('fx'):p==='c'?g('dep'):g('wiz');t.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});if(p==='a')g('fx').focus({preventScroll:true})},60)}
 doors.forEach(d=>d.addEventListener('click',()=>pick(d.dataset.p)));
+document.querySelectorAll('a[data-door]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick(a.dataset.door)}));
+const DQ=[...f.querySelectorAll('.dq')];
+DQ.forEach(q=>q.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+ if(q.dataset.one)q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+ else if(on&&b.dataset.v==='Rien encore')q.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));
+ else if(on)q.querySelector('[data-v="Rien encore"]').setAttribute('aria-pressed','false');
+ b.setAttribute('aria-pressed',on?'true':'false')}));
+DQ.forEach(q=>q.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed','false')));
 function show(){const w=g('wiz');w.classList.remove('fin');g('wres').hidden=true;const s=Q[i];
  g('wfill').style.width=((i)/Q.length*100)+'%';g('wstep').textContent='Question '+(i+1)+' sur '+Q.length;g('wq').textContent=s.q;g('wh').textContent=s.h;
  const box=g('wopts');box.innerHTML='';const wo=g('woth'),wi=g('wothi');
@@ -942,10 +964,12 @@ f.addEventListener('submit',ev=>{ev.preventDefault();const msg=g('msg'),btn=f.qu
   const mail=g('fm').value.trim(),tel=g('ft').value.trim();
   if(!mail&&!tel){msg.textContent='Laissez votre courriel ou votre téléphone pour que je puisse vous répondre.';(g('fm')).focus();return}
   if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg.textContent='Ce courriel semble incomplet.';g('fm').focus();return}
-  const qui=[g('fn').value.trim(),g('fe').value.trim()].filter(Boolean).join(', ')||mail||tel;g('fsub').value='Demande de '+qui;
+  const qui=[g('fn').value.trim(),g('fe').value.trim()].filter(Boolean).join(', ')||mail||tel,dep=f.dataset.path==='c';g('fsub').value=(dep?'Bureau de départ : ':'Demande de ')+qui;
+  if(f.dataset.path==='a')g('fans').value='';
+  if(dep)g('fans').value=DQ.map(q=>q.dataset.k+' : '+([...q.querySelectorAll('.opt[aria-pressed="true"]')].map(b=>b.dataset.v).join(', ')||'(pas répondu)')).join(' | ');
   btn.disabled=true;msg.textContent='Envoi en cours…';
   fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-   .then(r=>{if(!r.ok)throw 0;f.classList.add('sent');msg.textContent='Merci, c’est bien reçu. Je vous réponds bientôt.';f.reset();g('fpath').value=f.dataset.path==='a'?'Je sais ce qui me ralentit':f.dataset.path==='b'?'Aidez-moi à trouver':''})
+   .then(r=>{if(!r.ok)throw 0;f.classList.add('sent');msg.textContent='Merci, c’est bien reçu. Je vous réponds bientôt.';f.reset();g('fpath').value=PATHS[f.dataset.path]||''})
    .catch(()=>{msg.textContent='L’envoi n’a pas fonctionné. Écrivez-moi à martin@shamsautomatisation.ca.'})
    .finally(()=>{btn.disabled=false})});
 })();
