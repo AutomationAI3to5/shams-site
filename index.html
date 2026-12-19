@@ -255,6 +255,22 @@ form textarea{min-height:90px;resize:vertical}
 @media(max-width:600px){.doors,.wopts{grid-template-columns:minmax(0,1fr)}.wiz{padding:18px}.door .dk{font-size:23px}}
 
 .legal{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--soft);max-width:62ch}.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pol{width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);overflow:hidden}
+.pol[open]{display:flex;flex-direction:column}
+.pol::backdrop{background:rgba(3,7,18,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.polbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 14px 12px 24px;border-bottom:1px solid var(--line);font:italic 300 20px Newsreader,serif;color:var(--soft)}
+.polx{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 14px "Inter Tight",sans-serif;cursor:pointer;transition:border-color .3s}.polx:hover{border-color:var(--acc)}
+.polx b{color:var(--acc);font-size:18px;line-height:1;font-weight:400}
+.polbody{overflow-y:auto;padding:28px 28px 40px;overscroll-behavior:contain;font-size:16px;line-height:1.65}
+.polbody .lab{display:none}
+.polbody h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05}.polbody h1 em{color:var(--acc)}
+.polbody .date{color:var(--soft);font-size:15px;margin:12px 0 28px}
+.polbody h2{font-size:clamp(22px,2.4vw,28px);max-width:none;line-height:1.2;margin:36px 0 10px;padding-top:22px;border-top:1px solid var(--line)}
+.polbody p,.polbody ul{margin:0 0 12px}.polbody ul{padding-left:1.2em}.polbody li{margin-bottom:6px}.polbody li::marker{color:var(--acc)}
+.polbody b{font-weight:500}.polbody a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.polbody .card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:16px 18px;margin:4px 0 12px}.polbody .card p{margin:0}
+html.modal{overflow:hidden}
+@media(max-width:600px){.pol{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;border:0}.polbody{padding:22px 18px 40px}}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
 footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
 /* cursor */
@@ -585,7 +601,8 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
 </section>
 </main>
 
-<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · On automatise l'ennuyant. Vous gardez l'important.</span><span><a href="confidentialite/">Politique de confidentialité</a> · <a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
+<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · On automatise l'ennuyant. Vous gardez l'important.</span><span><a href="confidentialite/">Politique de confidentialité</a> · <a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · © 2026</span></div></footer>
+<dialog id="pol" class="pol" aria-labelledby="polt"><div class="polbar"><span id="polt">Politique de confidentialité</span><button type="button" class="polx" data-close>Fermer <b>×</b></button></div><div class="polbody" id="polbody"></div></dialog>
 
 <canvas id="fc" aria-hidden="true"></canvas><div class="cur" id="cur"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span></div>
 
@@ -760,7 +777,7 @@ if(fine&&!still){
   const maxY=()=>document.documentElement.scrollHeight-innerHeight;
   const step=()=>{cy+=(ty-cy)*.068;if(Math.abs(ty-cy)<.4){cy=ty;run=false}window.scrollTo(0,cy);if(run)requestAnimationFrame(step)};
   const go=y=>{ty=Math.max(0,Math.min(maxY(),y));if(!run){run=true;cy=scrollY;requestAnimationFrame(step)}};
-  addEventListener('wheel',ev=>{if(ev.ctrlKey||ev.target.closest('textarea'))return;ev.preventDefault();
+  addEventListener('wheel',ev=>{if(ev.ctrlKey||ev.target.closest('textarea,dialog')||root.classList.contains('modal'))return;ev.preventDefault();
     const d=ev.deltaY*(ev.deltaMode===1?32:ev.deltaMode===2?innerHeight:1);go((run?ty:scrollY)+d*1.12)},{passive:false});
   addEventListener('scroll',()=>{if(!run){ty=cy=scrollY}},{passive:true});
   document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1),el=id?document.getElementById(id):null;
@@ -1010,6 +1027,15 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(calc)}}
 
 /* lecture allégée : boutons Voir le détail */
 document.querySelectorAll('.xpb').forEach(b=>{b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.t);if(!t)return;const on=t.classList.toggle('xp');document.querySelectorAll('.xpb[data-t="'+b.dataset.t+'"]').forEach(x=>{x.setAttribute('aria-expanded',on);const sp=x.querySelector('span');if(!x.dataset.l)x.dataset.l=sp.textContent;sp.textContent=on?(x.dataset.t==='abm'?'Réduire':'Masquer le détail'):x.dataset.l});if(!on&&b.getBoundingClientRect().top<0)b.scrollIntoView({block:'center'});dispatchEvent(new Event('resize'))})});
+
+/* politique de confidentialité : s'ouvre par-dessus la page, et on revient exactement où on était */
+(()=>{const d=document.getElementById('pol'),body=document.getElementById('polbody'),html=document.documentElement;if(!d||!d.showModal)return;let ok=false;
+ async function open(ev){const href=ev.currentTarget.getAttribute('href');ev.preventDefault();
+  if(!ok){try{const r=await fetch(href);if(!r.ok)throw 0;const m=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('main');if(!m)throw 0;body.innerHTML=m.innerHTML;ok=true}catch(e){location.href=href;return}}
+  d.showModal();html.classList.add('modal');body.scrollTop=0;d.querySelector('.polx').focus({preventScroll:true})}
+ document.querySelectorAll('a[href="confidentialite/"]').forEach(a=>a.addEventListener('click',open));
+ d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+ d.addEventListener('close',()=>html.classList.remove('modal'))})();
 </script>
 </body>
 </html>
