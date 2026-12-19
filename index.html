@@ -254,6 +254,7 @@ form textarea{min-height:90px;resize:vertical}
 .wpiste{font:300 clamp(20px,2vw,26px)/1.35 Newsreader,serif;margin:0 0 12px}
 @media(max-width:600px){.doors,.wopts{grid-template-columns:minmax(0,1fr)}.wiz{padding:18px}.door .dk{font-size:23px}}
 
+.legal{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--soft);max-width:62ch}.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--soft)}
 footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
 /* cursor */
@@ -466,6 +467,7 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
       <details><summary><div><span class="when">Pour durer</span><h3>Suivi mensuel</h3></div><span class="price">250 à 600 $ <small>par mois</small></span><span class="pm">+</span></summary>
         <div class="ob"><ul><li><b>Support et suivi, 250 $ par mois :</b> je surveille vos automatisations, je corrige les bris et je réponds à vos questions</li><li><b>Amélioration et support, 600 $ par mois :</b> tout le support, plus des heures pour améliorer vos processus, former les nouveaux employés et ajouter de petites automatisations</li></ul><p>Deux paliers, au choix. Sans engagement long : vous arrêtez quand vous voulez.</p></div></details>
     </div>
+    <p class="fine">Prix avant taxes, s’il y a lieu. Un acompte de 40 à 50 %, selon le forfait, confirme le mandat.</p>
   </div>
 </section>
 
@@ -574,7 +576,7 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
       <label class="ct">Entreprise<input type="text" id="fe" name="entreprise" autocomplete="organization"></label>
       <label class="ct">Courriel<input type="email" id="fm" name="courriel" autocomplete="email"></label>
       <label class="ct">Téléphone<input type="tel" id="ft" name="telephone" autocomplete="tel"></label>
-      <div class="full ct"><button class="link mag" type="submit">Envoyer <b>→</b></button></div>
+      <div class="full ct"><button class="link mag" type="submit">Envoyer <b>→</b></button><p class="legal">En envoyant ce formulaire, vous acceptez que j’utilise vos coordonnées pour vous répondre, selon ma <a href="confidentialite/">politique de confidentialité</a>.</p></div>
       <p id="msg"></p>
     </form>
     <p class="cdir">Ou contactez-moi directement</p>
@@ -583,7 +585,7 @@ ol.lg.xp{display:block;margin-top:18px}.incw{align-self:center}.incw>.xpb{margin
 </section>
 </main>
 
-<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · On automatise l'ennuyant. Vous gardez l'important.</span><span><a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
+<footer class="pad"><div class="max"><span><span class="firm">ShamS Automatisation</span> · On automatise l'ennuyant. Vous gardez l'important.</span><span><a href="confidentialite/">Politique de confidentialité</a> · <a href="mailto:info@shamsautomatisation.ca">info@shamsautomatisation.ca</a> · <a href="tel:+15815255910">581-525-5910</a> · © 2026</span></div></footer>
 
 <canvas id="fc" aria-hidden="true"></canvas><div class="cur" id="cur"><span class="sun"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="currentColor"/><path d="M10 1.5v2.6M10 15.9v2.6M1.5 10h2.6M15.9 10h2.6M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg></span></div>
 
@@ -731,7 +733,7 @@ const pk=ev=>root.classList.add(ev.pointerType==='mouse'?'mo':'tt');addEventList
 addEventListener('pointermove',ev=>{pk(ev);mx=ev.clientX;my=ev.clientY;if(fine)cur.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
 document.addEventListener('pointerleave',()=>{mx=my=-999});
 if(fine&&!still){
-  const fc=g('fc'),fx=fc.getContext('2d'),N=26,T=Array.from({length:N},()=>({x:-999,y:-999}));let FD=1,idle=0;
+  const fc=g('fc'),fx=fc.getContext('2d'),N=40,T=Array.from({length:N},()=>({x:-999,y:-999}));let FD=1,idle=0;
   const fsize=()=>{FD=Math.min(2,devicePixelRatio||1);fc.width=innerWidth*FD;fc.height=innerHeight*FD};fsize();addEventListener('resize',fsize);
   const trail=()=>{
     if(mx>-900){if(T[0].x<-900)T.forEach(p=>{p.x=mx;p.y=my});
@@ -740,8 +742,10 @@ if(fine&&!still){
     const len=Math.hypot(T[0].x-T[N-1].x,T[0].y-T[N-1].y);
     fx.setTransform(FD,0,0,FD,0,0);fx.clearRect(0,0,innerWidth,innerHeight);
     if(len>1.5&&mx>-900){fx.lineCap='round';fx.lineJoin='round';fx.shadowBlur=14;fx.shadowColor=`rgb(${acc})`;
-      for(let i=1;i<N;i++){const k=1-i/N;fx.strokeStyle=`rgba(${acc},${.5*k})`;fx.lineWidth=1+9*k*k;
-        fx.beginPath();fx.moveTo(T[i-1].x,T[i-1].y);fx.lineTo(T[i].x,T[i].y);fx.stroke()}}
+      const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+      for(let i=1;i<N-1;i++){const k=1-i/N;fx.strokeStyle=`rgba(${acc},${.5*k})`;fx.lineWidth=1+9*k*k;
+        const a=i===1?T[0]:mid(T[i-1],T[i]),b=mid(T[i],T[i+1]);
+        fx.beginPath();fx.moveTo(a.x,a.y);fx.quadraticCurveTo(T[i].x,T[i].y,b.x,b.y);fx.stroke()}}
     requestAnimationFrame(trail)};trail();
   document.addEventListener('pointerover',ev=>{cur.classList.toggle('big',!!ev.target.closest('a,button,summary,input,textarea,label'))});
   for(const el of document.querySelectorAll('.mag')){
