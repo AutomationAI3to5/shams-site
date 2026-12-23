@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan Loi 25 express · ShamS Automatisation</title>
+<meta name="claude:search" content="Autoévaluation en français pour PME du Québec : dix questions sur la loi québécoise sur la protection des renseignements personnels (Loi 25), répondues par oui, en partie ou non. Un soleil doré allume un rayon par obligation en place et la page liste ce qui manque, avec l'article de loi. Formulaire pour recevoir son bilan. Aussi appelé quiz de conformité, liste de vérification Loi 25.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070e22;--bg2:#0c1630;--ink:#e9eef7;--soft:#97a4bb;--line:rgba(170,190,230,.16);--acc:#e3ad4f;--blue:#4f8bff;--red:#ff7a6b;--panel:rgba(255,255,255,.035)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:300;line-height:1.05;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.025em}
+h2{font-size:clamp(32px,4vw,52px)}
+em{font-style:italic;color:var(--acc)}
+p{margin:0}
+a{color:inherit}
+.max{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.draft{font-size:14px;text-align:center;padding:9px 18px;background:color-mix(in srgb,var(--acc) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+.draft[hidden]{display:none}
+nav{border-bottom:1px solid var(--line)}
+nav .max{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.brand img{display:block;height:40px;width:auto}
+@media(max-width:560px){.brand img{height:34px}}
+nav a.back{font-size:15px;color:var(--soft);text-decoration:none}
+nav a.back:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:#c9d3e4;max-width:46ch;margin-top:22px}
+.warn{margin-top:22px;font-size:14px;color:var(--soft);max-width:52ch;border-left:2px solid var(--acc);padding-left:12px}
+.prog{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--soft)}
+.prog .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.sunw{position:relative;max-width:500px;width:100%;justify-self:center;margin:0}
+#sun{display:block;width:100%;height:auto;overflow:visible}
+#sun .ray{stroke:rgba(170,190,230,.18);stroke-width:12;stroke-linecap:round;transition:stroke .6s,filter .6s}
+#sun .ray.half{stroke:color-mix(in srgb,var(--acc) 45%,rgba(170,190,230,.18))}
+#sun .ray.on{stroke:var(--acc);filter:drop-shadow(0 0 7px rgba(227,173,79,.7))}
+#sun .ray.no{stroke:color-mix(in srgb,var(--red) 55%,transparent)}
+#sun .disk{fill:url(#dg)}
+#sun .ring{fill:none;stroke:color-mix(in srgb,var(--acc) 55%,transparent);stroke-width:1}
+.sunc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding-bottom:30px}
+.sunc b{font:300 clamp(46px,6.4vw,84px)/1 Newsreader,serif;color:#1a1204;font-variant-numeric:tabular-nums}
+.sunc span{font-size:14px;color:#3b2a08;font-weight:500;max-width:14ch;margin-inline:auto;line-height:1.25;margin-top:6px}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin-top:8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.sunw{max-width:360px;order:-1}}
+.quiz{border-top:1px solid var(--line);padding-block:clamp(48px,7vw,96px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:960px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.qs{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;counter-reset:q}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:border-color .3s}
+.q.a2{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.q.a0{border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.q h3{font:500 17px/1.4 "Inter Tight",system-ui,sans-serif;letter-spacing:0;display:flex;gap:12px}
+.q h3::before{counter-increment:q;content:counter(q);flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-size:14px;margin-top:-2px}
+.q details{margin:8px 0 0 40px;font-size:14px;color:var(--soft)}
+.q summary{cursor:pointer;width:max-content;max-width:100%;min-height:32px;display:flex;align-items:center}
+.q summary:hover{color:var(--ink)}
+.q details p{margin-top:6px;max-width:62ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 40px}
+.opt{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.opt:hover{border-color:var(--acc)}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:500}
+.opt.n[aria-pressed=true]{background:color-mix(in srgb,var(--red) 80%,var(--bg));border-color:transparent;color:#fff}
+@media(max-width:560px){.q details,.opts{margin-left:0}}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.side{display:grid;gap:22px;align-content:start}
+@media(min-width:961px){.side{position:sticky;top:20px;align-self:start}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lvl{font:300 30px/1.15 Newsreader,serif}
+.lvl em{font-style:normal}
+.box .sub{font-size:15px;color:#c9d3e4;margin-top:8px}
+.gaps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.gaps li{font-size:15px;padding-left:18px;position:relative}
+.gaps li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.gaps li.p::before{background:color-mix(in srgb,var(--acc) 70%,var(--red))}
+.gaps small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.reset{font:inherit;font-size:14px;color:var(--soft);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cta{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta .max{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);padding-block:clamp(48px,7vw,96px)}
+@media(max-width:860px){.cta .max{grid-template-columns:minmax(0,1fr)}}
+.cta .lead{color:#c9d3e4;margin-top:16px;max-width:46ch}
+.cta ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#c9d3e4}
+.cta li{display:flex;gap:10px}
+.cta li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px}
+.go{display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:500;color:var(--bg);background:var(--acc);border:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;transition:box-shadow .3s}
+.go:hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 30%,transparent),0 0 24px color-mix(in srgb,var(--acc) 50%,transparent)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.ghost{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.ghost:hover{border-color:var(--acc)}
+.legal{font-size:13px;color:var(--soft)}
+#msg{font-size:15px;min-height:1.4em}
+#msg.ok{color:var(--acc)}
+.src{padding-block:32px;font-size:14px;color:var(--soft)}
+.src ul{margin:8px 0 0;padding-left:18px}
+.endnav .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;transition:border-color .25s,background .25s}
+.pill:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.pill.acc{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+footer .max{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:28px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="draft" id="draft">Brouillon privé. Sur cette page de prévisualisation, le formulaire n'envoie rien; il s'active une fois la page en ligne sur shamsautomatisation.ca.</p>
+<nav><div class="max">
+  <a class="brand" href="../" aria-label="ShamS Automatisation, accueil"><img src="../img/logo-shams.svg" alt="ShamS Automatisation" width="132" height="40"></a>
+  <a class="back" href="../#calcul">← Retour aux bilans gratuits</a>
+</div></nav>
+
+<header class="max hero">
+  <div>
+    <h1>Votre bilan Loi 25 <em>express</em></h1>
+    <p class="lead">Dix questions, trois minutes. Vous voyez où votre PME en est avec la loi québécoise sur les renseignements personnels, et ce qui manque encore.</p>
+    <p class="warn">Une autoévaluation pour vous situer, pas un avis juridique. Pour une question précise sur votre situation, consultez un avocat ou la Commission d'accès à l'information.</p>
+    <div class="prog"><span id="progT">0 sur 10</span><span class="track"><i id="progB"></i></span></div>
+  </div>
+  <figure class="sunw">
+    <svg id="sun" viewBox="0 0 400 400" role="img" aria-label="Soleil à dix rayons, un par obligation de la Loi 25">
+      <defs><radialGradient id="dg" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#ffe2a3"/><stop offset=".6" stop-color="#e3ad4f"/><stop offset="1" stop-color="#b9822a"/></radialGradient></defs>
+      <g id="rays"></g>
+      <circle class="ring" cx="200" cy="200" r="118"/>
+      <circle class="disk" cx="200" cy="200" r="104"/>
+    </svg>
+    <div class="sunc"><b id="sNum">0</b><span>sur 10 en place</span></div>
+    <figcaption class="cap">Un rayon par obligation : doré si c'est en place, pâle si c'est à moitié, rouge s'il manque.</figcaption>
+  </figure>
+</header>
+
+<main>
+<section class="max quiz" aria-labelledby="t-q">
+  <div>
+    <h2 id="t-q">Les dix questions</h2>
+    <ol class="qs" id="qs"></ol>
+  </div>
+  <aside class="side">
+    <div class="box" aria-live="polite">
+      <p class="lvl" id="lvl"></p>
+      <p class="sub" id="sub"></p>
+      <ul class="gaps" id="gaps"></ul>
+    </div>
+    <button type="button" class="reset" id="reset">Recommencer le bilan</button>
+  </aside>
+</section>
+
+<section class="cta" aria-labelledby="t-bilan">
+  <div class="max">
+    <div>
+      <h2 id="t-bilan">Recevez votre bilan, avec <em>vos 3 priorités</em></h2>
+      <p class="lead">Je lis vos réponses moi-même et je vous dis par quoi commencer. Je ne donne pas d'avis juridique : je mets en place les outils concrets, dans les logiciels que vous avez déjà.</p>
+      <ul>
+        <li>Un registre des incidents simple à tenir</li>
+        <li>Des rappels pour détruire ce que vous ne devez plus garder</li>
+        <li>Des formulaires de consentement clairs, et un chemin pour les demandes d'accès</li>
+      </ul>
+    </div>
+    <div>
+      <form id="f" name="bilan-loi25" method="POST" data-netlify="true" netlify-honeypot="site-web" novalidate>
+        <input type="hidden" name="form-name" value="bilan-loi25">
+        <input type="hidden" name="subject" value="Bilan Loi 25 express reçu sur le site ShamS">
+        <input type="hidden" name="bilan" id="fBilan">
+        <p hidden><label>Ne pas remplir<input name="site-web" id="hp" tabindex="-1" autocomplete="off"></label></p>
+        <label>Prénom<input type="text" id="fn" name="prenom" autocomplete="given-name" required></label>
+        <label>Entreprise<input type="text" id="fe" name="entreprise" autocomplete="organization"></label>
+        <label class="full">Courriel<input type="email" id="fm" name="courriel" autocomplete="email" required></label>
+        <div class="full acts">
+          <button class="go" type="submit">Recevoir mon bilan <span aria-hidden="true">→</span></button>
+          <button class="ghost" type="button" id="copy">Copier mon bilan</button>
+        </div>
+        <p class="full" id="msg" role="status"></p>
+        <p class="full legal">En envoyant ce formulaire, vous acceptez que j'utilise vos coordonnées et vos réponses pour vous envoyer votre bilan et vous répondre, selon ma <a href="../confidentialite/">politique de confidentialité</a>. Vous préférez en parler de vive voix? <a href="../#contact">Faites le premier pas sur le site</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="max src">
+  <p>Questions tirées de la <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">Loi sur la protection des renseignements personnels dans le secteur privé</a> et du guide <a href="https://www.cai.gouv.qc.ca/uploads/pdfs/CAI_GU_Responsabilites_Entreprises.pdf">Vers la conformité à la Loi sur le privé</a> de la Commission d'accès à l'information, lus en décembre 2026.</p>
+</section>
+</main>
+
+<nav class="endnav" aria-label="Suite"><div class="max"><a class="pill" href="../#calcul">← Retour aux bilans gratuits</a><a class="pill acc" href="../heures/">Faire aussi le bilan de vos heures perdues →</a></div></nav>
+
+<footer><div class="max"><span>ShamS Automatisation · On automatise l'ennuyant. Vous gardez l'important.</span><span>info@shamsautomatisation.ca</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const Q=[
+  {q:"Une personne est officiellement responsable de la protection des renseignements personnels dans votre entreprise.",law:"C'est la personne ayant la plus haute autorité, à moins qu'elle délègue cette fonction par écrit.",art:"art. 3.1",gap:"Désigner la personne responsable des renseignements personnels"},
+  {q:"Le titre et les coordonnées de cette personne sont publiés sur votre site Web.",law:"La loi demande de publier son titre et ses coordonnées sur le site de l'entreprise.",art:"art. 3.1",gap:"Publier le titre et les coordonnées de la personne responsable"},
+  {q:"Vous avez des règles écrites sur la conservation et la destruction des renseignements, les rôles de votre personnel et le traitement des plaintes.",law:"Ces politiques sont approuvées par la personne responsable, et une information détaillée est publiée en termes simples et clairs.",art:"art. 3.2",gap:"Écrire et publier vos règles de gouvernance des renseignements"},
+  {q:"Si votre site recueille des renseignements (formulaire, infolettre, commande), il affiche une politique de confidentialité claire.",law:"Une entreprise qui recueille des renseignements par un moyen technologique publie une politique de confidentialité en termes simples.",art:"art. 8.2",gap:"Publier une politique de confidentialité sur votre site"},
+  {q:"Vous tenez un registre des incidents de confidentialité, même s'il est vide.",law:"Tout incident y est inscrit. La Commission peut en demander une copie.",art:"art. 3.8",gap:"Tenir un registre des incidents de confidentialité"},
+  {q:"Votre équipe sait quoi faire si un courriel part au mauvais destinataire ou si un ordinateur est perdu.",law:"Il faut réduire le risque de préjudice, et aviser la Commission et les personnes touchées si l'incident présente un risque de préjudice sérieux.",art:"art. 3.5",gap:"Prévoir la marche à suivre en cas d'incident"},
+  {q:"Vous détruisez ou anonymisez les renseignements dont vous n'avez plus besoin, comme d'anciens CV ou des dossiers d'ex-clients.",law:"Une fois la fin atteinte, le renseignement est détruit ou anonymisé, sous réserve des délais de conservation prévus par une loi.",art:"art. 23",gap:"Détruire ce que vous ne devez plus garder, au bon moment"},
+  {q:"Quand vous demandez un consentement, c'est pour une fin précise, en termes simples, et à part de vos autres conditions.",law:"Le consentement doit être manifeste, libre, éclairé et donné à des fins spécifiques, demandé en termes simples et clairs.",art:"art. 14",gap:"Revoir vos demandes de consentement"},
+  {q:"Vous savez où sont hébergés vos outils (courriel, stockage, logiciel de gestion), et une évaluation a été faite pour ceux qui sont hors du Québec.",law:"Avant de communiquer un renseignement à l'extérieur du Québec, l'entreprise fait une évaluation des facteurs relatifs à la vie privée et conclut une entente écrite.",art:"art. 17",gap:"Évaluer les outils qui hébergent vos renseignements hors du Québec"},
+  {q:"Avant d'adopter un nouveau logiciel ou un outil d'IA qui touche des renseignements personnels, vous en évaluez les risques.",law:"Tout projet d'acquisition, de développement ou de refonte d'un système d'information touchant des renseignements personnels demande une évaluation des facteurs relatifs à la vie privée.",art:"art. 3.3",gap:"Évaluer vos nouveaux outils avant de les adopter"}
+];
+const OPTS=[[2,'Oui'],[1,'En partie'],[0,'Non ou je ne sais pas']];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ans;
+
+/* rays */
+const rays=$('rays');
+rays.innerHTML=Q.map((_,i)=>{const a=i/Q.length*Math.PI*2-Math.PI/2,c=Math.cos(a),s=Math.sin(a);
+  return `<line class="ray" x1="${200+c*136}" y1="${200+s*136}" x2="${200+c*186}" y2="${200+s*186}"/>`}).join('');
+const rayEls=[...rays.children];
+
+$('qs').innerHTML=Q.map((x,i)=>`<li class="q" id="q${i}">
+  <h3 id="qt${i}">${x.q}</h3>
+  <details><summary>Ce que dit la loi</summary><p>${x.law} (${x.art})</p></details>
+  <div class="opts" role="group" aria-labelledby="qt${i}">${OPTS.map(([v,l])=>`<button type="button" class="opt${v===0?' n':''}" data-i="${i}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+</li>`).join('');
+
+function draw(){
+  const done=ans.filter(v=>v!==null).length,yes=ans.filter(v=>v===2).length,pts=ans.reduce((s,v)=>s+(v||0),0);
+  document.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String(ans[b.dataset.i]===Number(b.dataset.v))));
+  Q.forEach((_,i)=>{const li=$('q'+i);li.classList.toggle('a2',ans[i]===2);li.classList.toggle('a0',ans[i]===0);
+    const r=rayEls.at(i);r.classList.toggle('on',ans[i]===2);r.classList.toggle('half',ans[i]===1);r.classList.toggle('no',ans[i]===0)});
+  $('sNum').textContent=yes;
+  $('progT').textContent=`${done} sur 10`;$('progB').style.width=done*10+'%';
+  const pct=Math.round(pts/20*100);
+  let lvl,sub;
+  if(!done){lvl='Répondez aux questions';sub='Votre portrait se construit à mesure, ici et dans le soleil.'}
+  else if(done<10){lvl=`${done} réponses sur 10`;sub=`Encore ${10-done} questions pour un portrait complet.`}
+  else if(pct>=80){lvl='<em>Bien partie</em>';sub='L\'essentiel est en place. Il reste à le tenir à jour.'}
+  else if(pct>=45){lvl='<em>En chemin</em>';sub='Une bonne base, mais des trous qu\'un incident ferait voir.'}
+  else{lvl='<em>À risque</em>';sub='Plusieurs obligations manquent. La bonne nouvelle : la plupart se règlent avec des outils simples.'}
+  $('lvl').innerHTML=lvl;$('sub').textContent=sub;
+  const gaps=Q.map((x,i)=>({x,v:ans[i]})).filter(g=>g.v===0||g.v===1);
+  $('gaps').innerHTML=gaps.length?gaps.map(g=>`<li class="${g.v===1?'p':''}">${g.x.gap}<small>${g.v===1?'En partie':'Manquant'} · ${g.x.art}</small></li>`).join(''):'';
+  $('fBilan').value=bilanText();
+  save();
+}
+
+function bilanText(){
+  const lab={2:'Oui',1:'En partie',0:'Non ou je ne sais pas'};const ent=$('fe').value.trim();
+  const yes=ans.filter(v=>v===2).length;
+  return [`Bilan Loi 25 express${ent?' : '+ent:''}`,`${yes} sur 10 en place`,'',
+    ...Q.map((x,i)=>`${i+1}. ${x.gap} (${x.art}) : ${ans[i]===null?'sans réponse':lab[ans[i]]}`),'',
+    'Autoévaluation, pas un avis juridique. Faite sur shamsautomatisation.ca'].join('\n');
+}
+
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=Number(b.dataset.i),v=Number(b.dataset.v);
+  ans[i]=ans[i]===v?null:v;draw();
+  if(ans[i]!==null&&i<Q.length-1&&ans[i+1]===null&&!still){const nx=$('q'+(i+1)),r=nx.getBoundingClientRect();if(r.top>innerHeight*.8)nx.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('reset').addEventListener('click',()=>{ans=Q.map(()=>null);draw();scrollTo({top:0,behavior:still?'auto':'smooth'})});
+$('fe').addEventListener('input',()=>{$('fBilan').value=bilanText()});
+
+$('copy').addEventListener('click',()=>{
+  navigator.clipboard?.writeText(bilanText()).then(()=>{$('msg').className='ok';$('msg').textContent='Votre bilan est copié. Vous pouvez le coller où vous voulez.'})
+    .catch(()=>{$('msg').className='';$('msg').textContent='La copie n\'a pas fonctionné dans ce navigateur. Recevez plutôt le bilan par courriel.'});
+});
+
+const live=/(^|\.)shamsautomatisation\.ca$/.test(location.hostname);
+$('draft').hidden=live;
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();const msg=$('msg');msg.className='';
+  if(!$('fn').value.trim()||!$('fm').value||!$('fm').validity.valid){msg.textContent='Il manque votre prénom ou un courriel valide.';return}
+  if(ans.filter(v=>v!==null).length<10){msg.textContent='Répondez aux dix questions pour recevoir un bilan complet.';return}
+  $('fBilan').value=bilanText();
+  if(!live){msg.textContent='Aperçu seulement : sur le site, votre bilan partirait ici. Rien n\'a été envoyé.';return}
+  const body=new URLSearchParams(new FormData($('f'))).toString();
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})
+    .then(r=>{if(!r.ok)throw 0;msg.className='ok';msg.textContent='Merci! Je vous envoie votre bilan et vos 3 priorités, en général en moins de 24 heures.';$('fn').value='';$('fe').value='';$('fm').value=''})
+    .catch(()=>{msg.textContent='L\'envoi n\'a pas fonctionné. Écrivez-moi à martin@shamsautomatisation.ca, ou copiez votre bilan.'});
+});
+
+function save(){try{localStorage.setItem('shams-loi25',JSON.stringify(ans))}catch(_){}}
+function start(data){
+  let a=Array.isArray(data)?data:null;
+  if(!a){try{a=JSON.parse(localStorage.getItem('shams-loi25')||'null')}catch(_){a=null}}
+  ans=Array.isArray(a)&&a.length===Q.length?a.map(v=>v===0||v===1||v===2?v:null):Q.map(()=>null);
+  draw();
+}
+window.claude?.hot?.snapshot?.(()=>ans);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>
