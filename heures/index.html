@@ -60,6 +60,7 @@ nav a.back:hover{color:var(--ink)}
 .row .del{background:none;border:0;color:var(--soft);font-size:22px;line-height:1;width:44px;height:44px;border-radius:50%;cursor:pointer}
 .row .del:hover{color:var(--ink);background:var(--panel)}
 .row .q{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:15px;color:var(--soft)}
+.row .u{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .row .tot{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
 input,select{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px}
 input[type=number]{width:5.2em;text-align:center}
@@ -271,10 +272,10 @@ function rowHTML(r){
   return `<li class="row" data-id="${r.id}">
     <input class="name" type="text" value="${esc(r.n)}" aria-label="Nom de la tâche" maxlength="80" data-k="n">
     <button class="del" type="button" aria-label="Retirer cette tâche">×</button>
-    <div class="q"><input type="number" min="0" max="600" value="${r.m}" data-k="m" aria-label="Minutes chaque fois" inputmode="decimal"> min, 
-      <input type="number" min="0" max="500" value="${r.f}" data-k="f" aria-label="Combien de fois" inputmode="numeric"> fois
+    <div class="q"><span class="u"><input type="number" min="0" max="600" value="${r.m}" data-k="m" aria-label="Minutes chaque fois" inputmode="decimal"> min,</span>
+      <span class="u"><input type="number" min="0" max="500" value="${r.f}" data-k="f" aria-label="Combien de fois" inputmode="numeric"> fois</span>
       <select data-k="p" aria-label="Fréquence"><option value="jour"${r.p==='jour'?' selected':''}>par jour</option><option value="semaine"${r.p==='semaine'?' selected':''}>par semaine</option><option value="mois"${r.p==='mois'?' selected':''}>par mois</option></select>
-      par <input type="number" min="1" max="200" value="${r.k}" data-k="k" aria-label="Nombre de personnes" inputmode="numeric"> pers.
+      <span class="u">par <input type="number" min="1" max="200" value="${r.k}" data-k="k" aria-label="Nombre de personnes" inputmode="numeric"> pers.</span>
       <span class="tot" data-tot></span></div>
     <div class="q"><label>Les étapes sont
       <select data-k="s" aria-label="Les étapes de cette tâche"><option value="toujours"${r.s==='toujours'?' selected':''}>toujours les mêmes</option><option value="souvent"${r.s==='souvent'?' selected':''}>souvent les mêmes</option><option value="rarement"${r.s==='rarement'?' selected':''}>différentes chaque fois</option></select></label></div>
